@@ -10,4 +10,6 @@ Run from the project root in RStudio.
 | 4 | [05_root_length_visualization.R](05_root_length_visualization.R) | Initial root length visualization |
 | 5 | [06_additional_eda_figures.R](06_additional_eda_figures.R) | Initial supplementary figures and summaries |
 
+| 6 | [08_exploratory_analysis.R](08_exploratory_analysis.R) | Comprehensive summaries from validated datasets |
+
 The original script numbers are retained for compatibility with the existing project. Data validation precedes the exploratory analyses. Reusable data preparation functions are in [R/data_helpers.R](../R/data_helpers.R).
