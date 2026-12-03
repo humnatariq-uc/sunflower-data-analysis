@@ -1,0 +1,253 @@
+"genotype_id","temperature_c","trait","unit","n_total","n_available","n_missing","pct_available","mean","sd","median","q1","q3","minimum","maximum"
+"G01",25,"germination_1","recorded count (provisional)",4,4,0,100,8.5,3,10,8.5,10,4,10
+"G01",25,"germination_2","recorded count (provisional)",4,4,0,100,9.5,1,10,9.5,10,8,10
+"G01",25,"leaf_temp_c","degrees Celsius",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G01",25,"mortality_count","recorded count",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G01",25,"root_length_cm","cm",4,4,0,100,2.68972480555556,0.423004754915372,2.51277777777778,2.44583333333334,2.75666925,2.41666666666667,3.316677
+"G01",25,"shoot_length_cm","cm",4,4,0,100,1.16556665,0.345096482814872,1.29502218888889,1.12222222222222,1.33836661666667,0.655555555555556,1.41666666666667
+"G01",40,"germination_1","recorded count (provisional)",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G01",40,"germination_2","recorded count (provisional)",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G01",40,"leaf_temp_c","degrees Celsius",4,4,0,100,35.4993333333333,1.82596142103581,35.2166666666667,34.6,36.116,33.6,37.964
+"G01",40,"mortality_count","recorded count",4,4,0,100,1.5,1.29099444873581,1.5,0.75,2.25,0,3
+"G01",40,"root_length_cm","cm",4,4,0,100,2.115625,0.373800163857642,2.175,1.978125,2.3125,1.6125,2.5
+"G01",40,"shoot_length_cm","cm",4,4,0,100,1.92416666666668,0.320536298285416,1.90666666666668,1.81000000000002,2.02083333333334,1.55,2.33333333333333
+"G01",45,"germination_1","recorded count (provisional)",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G01",45,"germination_2","recorded count (provisional)",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G01",45,"leaf_temp_c","degrees Celsius",4,2,2,50,31.5,0.282842712474618,31.5,31.4,31.6,31.3,31.7
+"G01",45,"mortality_count","recorded count",4,4,0,100,6,4.61880215351701,6,2,10,2,10
+"G01",45,"root_length_cm","cm",4,2,2,50,2.77,0.00707106781186532,2.77,2.7675,2.7725,2.765,2.775
+"G01",45,"shoot_length_cm","cm",4,2,2,50,1.5995,0.106773123959169,1.5995,1.56175,1.63725,1.524,1.675
+"G02",25,"germination_1","recorded count (provisional)",4,4,0,100,7.25,2.98607881119482,8,6.75,8.5,3,10
+"G02",25,"germination_2","recorded count (provisional)",4,4,0,100,10,0,10,10,10,10,10
+"G02",25,"leaf_temp_c","degrees Celsius",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G02",25,"mortality_count","recorded count",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G02",25,"root_length_cm","cm",4,4,0,100,2.98756972305556,0.808955951104839,3.11055611277778,2.43229166666667,3.66583416916667,2.0625,3.66666666666667
+"G02",25,"shoot_length_cm","cm",4,4,0,100,1.57051636110278,0.189648502106062,1.58541666666666,1.42256944444444,1.733363583325,1.37777777777778,1.7334543333
+"G02",40,"germination_1","recorded count (provisional)",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G02",40,"germination_2","recorded count (provisional)",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G02",40,"leaf_temp_c","degrees Celsius",4,4,0,100,34.0541666666667,2.19802626109072,34.2958333333333,32.825,35.525,31.325,36.3
+"G02",40,"mortality_count","recorded count",4,4,0,100,3,3.36650164612069,1.5,1,3.5,1,8
+"G02",40,"root_length_cm","cm",4,4,0,100,2.70428571428572,0.964508968864677,2.70142857142859,2.21285714285716,3.19285714285714,1.55714285714286,3.85714285714286
+"G02",40,"shoot_length_cm","cm",4,4,0,100,2.02507142857143,0.208433834262355,1.98675,1.93369642857143,2.078125,1.81428571428571,2.3125
+"G02",45,"germination_1","recorded count (provisional)",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G02",45,"germination_2","recorded count (provisional)",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G02",45,"leaf_temp_c","degrees Celsius",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G02",45,"mortality_count","recorded count",4,4,0,100,7,3.46410161513775,7,4,10,4,10
+"G02",45,"root_length_cm","cm",4,2,2,50,6.185,0.0919238815542511,6.185,6.1525,6.2175,6.12,6.25
+"G02",45,"shoot_length_cm","cm",4,2,2,50,3.07,0.0282842712474619,3.07,3.06,3.08,3.05,3.09
+"G03",25,"germination_1","recorded count (provisional)",4,4,0,100,9,2,10,9,10,6,10
+"G03",25,"germination_2","recorded count (provisional)",4,4,0,100,10,0,10,10,10,10,10
+"G03",25,"leaf_temp_c","degrees Celsius",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G03",25,"mortality_count","recorded count",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G03",25,"root_length_cm","cm",4,4,0,100,2.90388888888056,0.680929829054929,2.69666666665,2.39722222222222,3.20333333330833,2.38888888888889,3.83333333333333
+"G03",25,"shoot_length_cm","cm",4,4,0,100,1.93416666611111,1.31221904631205,2.07055555444444,0.951666666666667,3.05305555388889,0.54,3.05555555555556
+"G03",40,"germination_1","recorded count (provisional)",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G03",40,"germination_2","recorded count (provisional)",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G03",40,"leaf_temp_c","degrees Celsius",4,4,0,100,33.6516666666667,2.60691601535439,32.72,32.18,34.1916666666667,31.7,37.4666666666667
+"G03",40,"mortality_count","recorded count",4,4,0,100,0.25,0.5,0,0,0.25,0,1
+"G03",40,"root_length_cm","cm",4,4,0,100,3.51430656349206,1.3134825194974,3.57698412698412,2.44583333333333,4.64545735714286,2.25,4.653258
+"G03",40,"shoot_length_cm","cm",4,4,0,100,2.91388888888889,1.78750377708312,2.76527777777778,1.47916666666667,4.2,1.25,4.875
+"G03",45,"germination_1","recorded count (provisional)",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G03",45,"germination_2","recorded count (provisional)",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G03",45,"leaf_temp_c","degrees Celsius",4,2,2,50,28.1333333333334,7.03401421490331e-14,28.1333333333334,28.1333333333333,28.1333333333334,28.1333333333333,28.1333333333334
+"G03",45,"mortality_count","recorded count",4,4,0,100,5,5.77350269189626,5,0,10,0,10
+"G03",45,"root_length_cm","cm",4,2,2,50,3.885,0.148492424049175,3.885,3.8325,3.9375,3.78,3.99
+"G03",45,"shoot_length_cm","cm",4,2,2,50,5.9,0.282842712474619,5.9,5.8,6,5.7,6.1
+"G04",25,"germination_1","recorded count (provisional)",4,4,0,100,10,0,10,10,10,10,10
+"G04",25,"germination_2","recorded count (provisional)",4,4,0,100,10,0,10,10,10,10,10
+"G04",25,"leaf_temp_c","degrees Celsius",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G04",25,"mortality_count","recorded count",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G04",25,"root_length_cm","cm",4,4,0,100,3.16770277777778,0.237127168635183,3.11665555555556,3.06770833333333,3.21665,2.9375,3.5
+"G04",25,"shoot_length_cm","cm",4,4,0,100,0.988541666666668,0.217875235067127,0.983333333333335,0.8,1.171875,0.8,1.1875
+"G04",40,"germination_1","recorded count (provisional)",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G04",40,"germination_2","recorded count (provisional)",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G04",40,"leaf_temp_c","degrees Celsius",4,4,0,100,34.875,2.02601140722905,35.0833333333333,33.7416666666667,36.2166666666667,32.3666666666667,36.9666666666667
+"G04",40,"mortality_count","recorded count",4,4,0,100,3.5,1.73205080756888,4,3.25,4.25,1,5
+"G04",40,"root_length_cm","cm",4,4,0,100,3.32145833333333,0.677112050673052,3.60416666666667,3.265625,3.66,2.3125,3.765
+"G04",40,"shoot_length_cm","cm",4,4,0,100,2.356875,0.743206383965226,2.375,2.046875,2.685,1.4375,3.24
+"G04",45,"germination_1","recorded count (provisional)",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G04",45,"germination_2","recorded count (provisional)",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G04",45,"leaf_temp_c","degrees Celsius",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G04",45,"mortality_count","recorded count",4,4,0,100,10,0,10,10,10,10,10
+"G04",45,"root_length_cm","cm",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G04",45,"shoot_length_cm","cm",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G05",25,"germination_1","recorded count (provisional)",4,4,0,100,9.75,0.5,10,9.75,10,9,10
+"G05",25,"germination_2","recorded count (provisional)",4,4,0,100,10,0,10,10,10,10,10
+"G05",25,"leaf_temp_c","degrees Celsius",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G05",25,"mortality_count","recorded count",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G05",25,"root_length_cm","cm",4,4,0,100,2.21805555831389,0.935484463020431,2.27777777777778,1.7625,2.73333333609167,1.05,3.2666666777
+"G05",25,"shoot_length_cm","cm",4,4,0,100,1.29361111111106,0.426454784388124,1.43111111111111,1.175,1.54972222222216,0.68,1.632222222222
+"G05",40,"germination_1","recorded count (provisional)",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G05",40,"germination_2","recorded count (provisional)",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G05",40,"leaf_temp_c","degrees Celsius",4,3,1,75,35.9333333333333,0.763762615825973,36.1,35.6,36.35,35.1,36.6
+"G05",40,"mortality_count","recorded count",4,4,0,100,2.75,2.75378527364305,2.5,0.75,4.5,0,6
+"G05",40,"root_length_cm","cm",4,4,0,100,1.2532625,0.350208260360889,1.099025,1.056875,1.2954125,1.04,1.775
+"G05",40,"shoot_length_cm","cm",4,4,0,100,1.26159718972222,0.619050232299476,0.984999935,0.949722222222222,1.2968749025,0.888888888888889,2.1875
+"G05",45,"germination_1","recorded count (provisional)",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G05",45,"germination_2","recorded count (provisional)",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G05",45,"leaf_temp_c","degrees Celsius",4,2,2,50,32.7,0.141421356237306,32.7,32.65,32.75,32.6,32.8
+"G05",45,"mortality_count","recorded count",4,4,0,100,7,3.46410161513775,7,4,10,4,10
+"G05",45,"root_length_cm","cm",4,2,2,50,2.275,0.0919238815542511,2.275,2.2425,2.3075,2.21,2.34
+"G05",45,"shoot_length_cm","cm",4,2,2,50,2.485,0.21920310216783,2.485,2.4075,2.5625,2.33,2.64
+"G06",25,"germination_1","recorded count (provisional)",4,4,0,100,7,2.70801280154532,8,6.75,8.25,3,9
+"G06",25,"germination_2","recorded count (provisional)",4,4,0,100,10,0,10,10,10,10,10
+"G06",25,"leaf_temp_c","degrees Celsius",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G06",25,"mortality_count","recorded count",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G06",25,"root_length_cm","cm",4,4,0,100,2.57053332222222,0.758117060519372,2.60884442222222,2.23833333333333,2.94104441111111,1.62,3.44444444444444
+"G06",25,"shoot_length_cm","cm",4,4,0,100,1.01736111111111,0.494309828741167,1.0875,0.903125,1.20173611111111,0.35,1.54444444444444
+"G06",40,"germination_1","recorded count (provisional)",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G06",40,"germination_2","recorded count (provisional)",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G06",40,"leaf_temp_c","degrees Celsius",4,3,1,75,33.1,2.81602556806574,32,31.5,34.15,31,36.3
+"G06",40,"mortality_count","recorded count",4,4,0,100,4.25,1.70782512765993,4.5,3.5,5.25,2,6
+"G06",40,"root_length_cm","cm",4,4,0,100,1.38265873015873,1.22438915565467,0.96388888888889,0.6025,1.74404761904762,0.46,3.14285714285714
+"G06",40,"shoot_length_cm","cm",4,4,0,100,1.80337301587302,0.776774640598967,1.725,1.33194444444444,2.19642857142857,0.977777777777778,2.78571428571429
+"G06",45,"germination_1","recorded count (provisional)",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G06",45,"germination_2","recorded count (provisional)",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G06",45,"leaf_temp_c","degrees Celsius",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G06",45,"mortality_count","recorded count",4,4,0,100,10,0,10,10,10,10,10
+"G06",45,"root_length_cm","cm",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G06",45,"shoot_length_cm","cm",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G07",25,"germination_1","recorded count (provisional)",4,4,0,100,0,0,0,0,0,0,0
+"G07",25,"germination_2","recorded count (provisional)",4,4,0,100,9.5,0.577350269189626,9.5,9,10,9,10
+"G07",25,"leaf_temp_c","degrees Celsius",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G07",25,"mortality_count","recorded count",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G07",25,"root_length_cm","cm",4,4,0,100,2.570625,0.792959580201496,2.90625,2.421875,3.055,1.4,3.07
+"G07",25,"shoot_length_cm","cm",4,4,0,100,0.6465625,0.360551335630587,0.665,0.47,0.8415625,0.2,1.05625
+"G07",40,"germination_1","recorded count (provisional)",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G07",40,"germination_2","recorded count (provisional)",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G07",40,"leaf_temp_c","degrees Celsius",4,1,3,25,36.2333333333333,NA,36.2333333333333,36.2333333333333,36.2333333333333,36.2333333333333,36.2333333333333
+"G07",40,"mortality_count","recorded count",4,4,0,100,2.25,0.957427107756338,2.5,1.75,3,1,3
+"G07",40,"root_length_cm","cm",4,4,0,100,1.27668105753968,0.737910084402297,0.981139892857145,0.851868569444445,1.40595238095239,0.777777777777778,2.36666666666667
+"G07",40,"shoot_length_cm","cm",4,4,0,100,1.07301587301587,0.352278454038101,0.944444444444444,0.870238095238095,1.14722222222222,0.814285714285714,1.58888888888889
+"G07",45,"germination_1","recorded count (provisional)",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G07",45,"germination_2","recorded count (provisional)",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G07",45,"leaf_temp_c","degrees Celsius",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G07",45,"mortality_count","recorded count",4,4,0,100,10,0,10,10,10,10,10
+"G07",45,"root_length_cm","cm",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G07",45,"shoot_length_cm","cm",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G08",25,"germination_1","recorded count (provisional)",4,4,0,100,0.5,1,0,0,0.5,0,2
+"G08",25,"germination_2","recorded count (provisional)",4,4,0,100,7.75,2.06155281280883,8,7.25,8.5,5,10
+"G08",25,"leaf_temp_c","degrees Celsius",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G08",25,"mortality_count","recorded count",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G08",25,"root_length_cm","cm",4,4,0,100,1.82142857142842,0.617268505727578,2.08571428571398,1.78928571428525,2.11785714285714,0.9,2.21428571428571
+"G08",25,"shoot_length_cm","cm",4,4,0,100,0.750833333333333,0.238379948821203,0.755,0.64,0.865833333333333,0.46,1.03333333333333
+"G08",40,"germination_1","recorded count (provisional)",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G08",40,"germination_2","recorded count (provisional)",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G08",40,"leaf_temp_c","degrees Celsius",4,1,3,25,35.9333333333333,NA,35.9333333333333,35.9333333333333,35.9333333333333,35.9333333333333,35.9333333333333
+"G08",40,"mortality_count","recorded count",4,4,0,100,3.25,0.957427107756338,3.5,2.75,4,2,4
+"G08",40,"root_length_cm","cm",4,3,1,75,2.13757520634921,0.382816103826548,2.08571428571429,1.93452380952381,2.31469614285714,1.78333333333333,2.543678
+"G08",40,"shoot_length_cm","cm",4,3,1,75,1.50257142857143,0.179714739949458,1.56485714285714,1.43242857142857,1.60385714285714,1.3,1.64285714285714
+"G08",45,"germination_1","recorded count (provisional)",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G08",45,"germination_2","recorded count (provisional)",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G08",45,"leaf_temp_c","degrees Celsius",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G08",45,"mortality_count","recorded count",4,4,0,100,9.5,0.577350269189626,9.5,9,10,9,10
+"G08",45,"root_length_cm","cm",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G08",45,"shoot_length_cm","cm",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G09",25,"germination_1","recorded count (provisional)",4,4,0,100,0,0,0,0,0,0,0
+"G09",25,"germination_2","recorded count (provisional)",4,4,0,100,6,0.816496580927726,6,5.75,6.25,5,7
+"G09",25,"leaf_temp_c","degrees Celsius",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G09",25,"mortality_count","recorded count",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G09",25,"root_length_cm","cm",4,4,0,100,1.12014083333333,0.501681728901788,1.111115,0.88125,1.35000583333333,0.525,1.73333333333333
+"G09",25,"shoot_length_cm","cm",4,4,0,100,0.645916666674999,0.404346786885851,0.658333333333333,0.333416666675,0.970833333333332,0.2336666667,1.03333333333333
+"G09",40,"germination_1","recorded count (provisional)",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G09",40,"germination_2","recorded count (provisional)",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G09",40,"leaf_temp_c","degrees Celsius",4,1,3,25,35.8,NA,35.8,35.8,35.8,35.8,35.8
+"G09",40,"mortality_count","recorded count",4,4,0,100,8.25,2.87228132326901,9.5,7.75,10,4,10
+"G09",40,"root_length_cm","cm",4,1,3,25,1.93333333333333,NA,1.93333333333333,1.93333333333333,1.93333333333333,1.93333333333333,1.93333333333333
+"G09",40,"shoot_length_cm","cm",4,3,1,75,1.25555555555556,0.250185116648838,1.26666666666667,1.13333333333334,1.38333333333334,1,1.5
+"G09",45,"germination_1","recorded count (provisional)",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G09",45,"germination_2","recorded count (provisional)",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G09",45,"leaf_temp_c","degrees Celsius",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G09",45,"mortality_count","recorded count",4,4,0,100,10,0,10,10,10,10,10
+"G09",45,"root_length_cm","cm",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G09",45,"shoot_length_cm","cm",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G10",25,"germination_1","recorded count (provisional)",4,4,0,100,0,0,0,0,0,0,0
+"G10",25,"germination_2","recorded count (provisional)",4,4,0,100,1.75,1.25830573921179,2,1.5,2.25,0,3
+"G10",25,"leaf_temp_c","degrees Celsius",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G10",25,"mortality_count","recorded count",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G10",25,"root_length_cm","cm",4,4,0,100,1.0675,0.468926078040736,0.885,0.765,1.1875,0.75,1.75
+"G10",25,"shoot_length_cm","cm",4,4,0,100,0.3325,0.12737739202857,0.315,0.26,0.3875,0.2,0.5
+"G10",40,"germination_1","recorded count (provisional)",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G10",40,"germination_2","recorded count (provisional)",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G10",40,"leaf_temp_c","degrees Celsius",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G10",40,"mortality_count","recorded count",4,4,0,100,3.25,4.7169905660283,1.5,0,4.75,0,10
+"G10",40,"root_length_cm","cm",4,3,1,75,1.58447259259259,0.754623210636459,1.5,1.18782,1.93888888888889,0.87564,2.37777777777778
+"G10",40,"shoot_length_cm","cm",4,3,1,75,1.72222222222222,0.855266906574483,1.5,1.25,2.08333333333333,1,2.66666666666667
+"G10",45,"germination_1","recorded count (provisional)",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G10",45,"germination_2","recorded count (provisional)",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G10",45,"leaf_temp_c","degrees Celsius",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G10",45,"mortality_count","recorded count",4,4,0,100,10,0,10,10,10,10,10
+"G10",45,"root_length_cm","cm",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G10",45,"shoot_length_cm","cm",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G11",25,"germination_1","recorded count (provisional)",4,4,0,100,2.75,4.19324854180304,1,0.75,3,0,9
+"G11",25,"germination_2","recorded count (provisional)",4,4,0,100,7.5,1.91485421551268,7,6,8.5,6,10
+"G11",25,"leaf_temp_c","degrees Celsius",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G11",25,"mortality_count","recorded count",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G11",25,"root_length_cm","cm",4,4,0,100,2.84642832142857,0.420943672206054,2.89285714285715,2.66428571428572,3.07499975,2.3,3.299999
+"G11",25,"shoot_length_cm","cm",4,4,0,100,0.592857142857144,0.3492460294916,0.492857142857143,0.375,0.710714285714287,0.3,1.08571428571429
+"G11",40,"germination_1","recorded count (provisional)",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G11",40,"germination_2","recorded count (provisional)",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G11",40,"leaf_temp_c","degrees Celsius",4,2,2,50,36.6166666666667,0.0707106781186558,36.6166666666667,36.5916666666667,36.6416666666667,36.5666666666667,36.6666666666667
+"G11",40,"mortality_count","recorded count",4,4,0,100,4.75,2.21735578260835,4,3.75,5,3,8
+"G11",40,"root_length_cm","cm",4,4,0,100,2.29889659523809,0.14757371096169,2.26445985714285,2.20238095238095,2.3609755,2.16666666666667,2.5
+"G11",40,"shoot_length_cm","cm",4,4,0,100,1.69166194444444,0.201658723664358,1.73055555555555,1.61666666666666,1.80555083333333,1.41666666666667,1.88887
+"G11",45,"germination_1","recorded count (provisional)",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G11",45,"germination_2","recorded count (provisional)",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G11",45,"leaf_temp_c","degrees Celsius",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G11",45,"mortality_count","recorded count",4,4,0,100,10,0,10,10,10,10,10
+"G11",45,"root_length_cm","cm",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G11",45,"shoot_length_cm","cm",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G12",25,"germination_1","recorded count (provisional)",4,4,0,100,3.25,2.3629078131263,4,2.25,5,0,5
+"G12",25,"germination_2","recorded count (provisional)",4,4,0,100,9,1.15470053837925,9,8,10,8,10
+"G12",25,"leaf_temp_c","degrees Celsius",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G12",25,"mortality_count","recorded count",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G12",25,"root_length_cm","cm",4,4,0,100,2.60861108611111,0.69417704564292,2.92222217222222,2.567499925,2.96333333333333,1.57,3.02
+"G12",25,"shoot_length_cm","cm",4,4,0,100,0.666666942222222,0.269773446545817,0.577778328888889,0.545833333333334,0.698611937777778,0.45,1.06111111111111
+"G12",40,"germination_1","recorded count (provisional)",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G12",40,"germination_2","recorded count (provisional)",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G12",40,"leaf_temp_c","degrees Celsius",4,4,0,100,34.625,2.22783319410155,34.7333333333333,33.025,36.3333333333333,32.2,36.8333333333333
+"G12",40,"mortality_count","recorded count",4,4,0,100,1.75,1.70782512765993,1.5,0.75,2.5,0,4
+"G12",40,"root_length_cm","cm",4,4,0,100,2.89008380952381,0.799150534819628,2.73612,2.30535714285714,3.32084666666667,2.17142857142857,3.91666666666667
+"G12",40,"shoot_length_cm","cm",4,4,0,100,1.59166666666667,0.296116843805251,1.46666666666667,1.45,1.60833333333333,1.4,2.03333333333333
+"G12",45,"germination_1","recorded count (provisional)",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G12",45,"germination_2","recorded count (provisional)",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G12",45,"leaf_temp_c","degrees Celsius",4,2,2,50,33.5,0.282842712474623,33.5,33.4,33.6,33.3,33.7
+"G12",45,"mortality_count","recorded count",4,4,0,100,5.5,5.19615242270663,5.5,1,10,1,10
+"G12",45,"root_length_cm","cm",4,2,2,50,2.935,0.0919238815542511,2.935,2.9025,2.9675,2.87,3
+"G12",45,"shoot_length_cm","cm",4,2,2,50,1.85,0.014142135623731,1.85,1.845,1.855,1.84,1.86
+"G13",25,"germination_1","recorded count (provisional)",4,4,0,100,8.75,0.5,9,8.75,9,8,9
+"G13",25,"germination_2","recorded count (provisional)",4,4,0,100,10,0,10,10,10,10,10
+"G13",25,"leaf_temp_c","degrees Celsius",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G13",25,"mortality_count","recorded count",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G13",25,"root_length_cm","cm",4,4,0,100,2.43,0.746770826068257,2.065,2.055,2.44,2.04,3.55
+"G13",25,"shoot_length_cm","cm",4,4,0,100,0.858333333333333,0.316420957305646,0.87,0.7525,0.975833333333332,0.46,1.23333333333333
+"G13",40,"germination_1","recorded count (provisional)",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G13",40,"germination_2","recorded count (provisional)",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G13",40,"leaf_temp_c","degrees Celsius",4,4,0,100,34.325,1.67007983841093,34.25,33.25,35.325,32.5,36.3
+"G13",40,"mortality_count","recorded count",4,4,0,100,2.25,0.957427107756338,2.5,1.75,3,1,3
+"G13",40,"root_length_cm","cm",4,4,0,100,1.44583322222222,0.209858544362685,1.53333311111111,1.425,1.55416633333333,1.13333333333333,1.58333333333333
+"G13",40,"shoot_length_cm","cm",4,4,0,100,1.36875,0.246115657093706,1.4875,1.35625,1.5,1,1.5
+"G13",45,"germination_1","recorded count (provisional)",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G13",45,"germination_2","recorded count (provisional)",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G13",45,"leaf_temp_c","degrees Celsius",4,3,1,75,30.7000000000004,6.65832811847904,27.3666666666667,26.8666666666672,32.8666666666667,26.3666666666678,38.3666666666667
+"G13",45,"mortality_count","recorded count",4,4,0,100,4,4,2,2,4,2,10
+"G13",45,"root_length_cm","cm",4,3,1,75,1.02857142857143,0.258330590286073,1,0.892857142857143,1.15,0.785714285714286,1.3
+"G13",45,"shoot_length_cm","cm",4,3,1,75,1.19206349206359,0.043988591938167,1.16666666666697,1.16666666666682,1.20476190476206,1.16666666666667,1.24285714285714
+"G14",25,"germination_1","recorded count (provisional)",4,4,0,100,4,3.55902608401044,4.5,1.5,7,0,7
+"G14",25,"germination_2","recorded count (provisional)",4,4,0,100,9.25,1.5,10,9.25,10,7,10
+"G14",25,"leaf_temp_c","degrees Celsius",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G14",25,"mortality_count","recorded count",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G14",25,"root_length_cm","cm",4,4,0,100,1.42666668333333,0.209479061801734,1.33333336666666,1.325,1.43500005,1.3,1.74
+"G14",25,"shoot_length_cm","cm",4,4,0,100,0.873888886389445,0.645116828286354,0.577777772778889,0.558333325835,0.893333333333334,0.5,1.84
+"G14",40,"germination_1","recorded count (provisional)",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G14",40,"germination_2","recorded count (provisional)",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G14",40,"leaf_temp_c","degrees Celsius",4,2,2,50,30.75,0.777817459305203,30.75,30.475,31.025,30.2,31.3
+"G14",40,"mortality_count","recorded count",4,4,0,100,1.25,0.5,1,1,1.25,1,2
+"G14",40,"root_length_cm","cm",4,4,0,100,1.136,0.441343403711894,1.272,1.025,1.383,0.5,1.5
+"G14",40,"shoot_length_cm","cm",4,4,0,100,1.07527777222222,0.197307744743592,1.06944444444445,1.00166666666667,1.14305555,0.84,1.3222222
+"G14",45,"germination_1","recorded count (provisional)",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G14",45,"germination_2","recorded count (provisional)",4,0,4,0,NA,NA,NA,NA,NA,NA,NA
+"G14",45,"leaf_temp_c","degrees Celsius",4,2,2,50,37.1333333333382,6.86318815539852e-12,37.1333333333382,37.1333333333357,37.1333333333406,37.1333333333333,37.133333333343
+"G14",45,"mortality_count","recorded count",4,4,0,100,6.5,4.04145188432738,6.5,3,10,3,10
+"G14",45,"root_length_cm","cm",4,2,2,50,1.7475,0.0388908729652601,1.7475,1.73375,1.76125,1.72,1.775
+"G14",45,"shoot_length_cm","cm",4,2,2,50,1.51666666666667,0.0707106781186548,1.51666666666667,1.49166666666667,1.54166666666667,1.46666666666667,1.56666666666667

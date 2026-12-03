@@ -1,0 +1,5 @@
+"method","temperature_c","n_records","mean_mortality_count"
+"All recorded mortality counts",40,56,3.01785714285714
+"All recorded mortality counts",45,56,7.89285714285714
+"Excluding ambiguous non-germination labels",40,54,2.75925925925926
+"Excluding ambiguous non-germination labels",45,56,7.89285714285714

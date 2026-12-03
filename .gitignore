@@ -39,11 +39,26 @@ vignettes/*.pdf
 # R Environment Variables
 .Renviron
 
-# pkgdown site
-docs/
+# GitHub Pages: preserve the published entry point, ignore other generated site assets
+/docs/*
+!/docs/index.html
+!/docs/.nojekyll
+
+# Generated local Quarto previews and dependency directories
+/website/index.html
+/website/index_files/
+/website/.quarto/
+/coursework/reports/*.html
+/coursework/reports/*_files/
+/coursework/early-analysis/reports/*.html
+/coursework/early-analysis/reports/*_files/
+/reports/*_files/
+/.quarto/
+/Rplots.pdf
 
 # translation temp files
 po/*~
 
 # RStudio Connect folder
 rsconnect/
+/reports/final_report.tex

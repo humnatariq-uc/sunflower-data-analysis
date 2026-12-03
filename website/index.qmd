@@ -1,0 +1,388 @@
+---
+title: "How do sunflower seedlings respond to high temperatures?"
+subtitle: "Genotypic variation, measurement availability and reproducible analysis in R"
+author: Humna Tariq
+lang: en
+format:
+  html:
+    theme: cosmo
+    css: site.css
+    include-after-body: site-interactions.html
+    toc: false
+    toc-title: On this page
+    toc-depth: 3
+    embed-resources: true
+    code-fold: true
+    code-tools: false
+    fig-cap-location: bottom
+    grid:
+      body-width: 1120px
+      margin-width: 0px
+execute:
+  echo: false
+  warning: false
+  error: false
+---
+
+```{r}
+#| label: setup
+#| include: false
+root <- if (file.exists("../data/processed/sunflower_clean.csv")) ".." else "."
+read_result <- function(path) read.csv(file.path(root, "results", path))
+dat <- read.csv(file.path(root, "data/processed/sunflower_clean.csv"))
+summ <- read_result("eda/trait_summary_temperature.csv")
+profiles <- read_result("genotypes/extreme_heat_profiles.csv")
+checks <- read_result("validation/validation_report.csv")
+stopifnot(nrow(dat) == 168, !any(checks$status == "FAIL"))
+trait_at <- function(trait_name, temp) {
+  out <- summ[summ$trait == trait_name & summ$temperature_c == temp, ]
+  stopifnot(nrow(out) == 1L)
+  out
+}
+m40 <- trait_at("mortality_count", 40)
+m45 <- trait_at("mortality_count", 45)
+s25 <- trait_at("shoot_length_cm", 25)
+s45 <- trait_at("shoot_length_cm", 45)
+hot <- dat[dat$temperature_c == 45, ]
+missing_growth <- is.na(hot$shoot_length_cm) & is.na(hot$root_length_cm)
+n_high_missing <- sum(missing_growth & hot$mortality_count >= 9, na.rm = TRUE)
+n_growth_genotypes <- sum(profiles$n_paired_growth > 0)
+n_genotypes <- length(unique(dat$genotype_id))
+fig <- function(name) knitr::include_graphics(
+  file.path(root, "figures", "publication", paste0(name, ".png")),
+  auto_pdf = FALSE
+)
+knitr::opts_chunk$set(out.width = "100%", fig.align = "center")
+```
+
+::: {.byline}
+Environmental Data Visualization (AGP3141) · Pontificia Universidad Católica de Chile
+:::
+
+::: {.intro}
+**The central question.** What happens when the seedlings most affected by high temperatures are also the ones for which growth measurements are missing? Explore the evidence from sunflower (*Helianthus annuus* L.) records through an independently tested R workflow.
+:::
+
+::: {.resource-links}
+[Read the scientific report (PDF)](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/reports/final_report.pdf){.action-primary}
+
+[Explore code and data](https://github.com/humnatariq-uc/sunflower-data-analysis/tree/main){.action-secondary}
+
+[Explore the interactive dashboard](#explore-the-data){.action-secondary}
+:::
+
+::: {.eyebrow}
+THE RESULTS AT A GLANCE
+:::
+
+:::: {.finding-grid}
+::: {.finding-card}
+[01 · Recorded mortality](#mortality)
+
+**`r sprintf("%.2f", m40$mean)` → `r sprintf("%.2f", m45$mean)`**
+
+Mean count at 40°C and 45°C
+:::
+
+::: {.finding-card}
+[02 · Growth measurements](#availability)
+
+**`r sprintf("%.0f%%", s25$pct_available)` → `r sprintf("%.1f%%", s45$pct_available)`**
+
+Availability at 25°C and 45°C
+:::
+
+::: {.finding-card}
+[03 · Genotype coverage](#genotypes)
+
+**`r n_growth_genotypes` of `r n_genotypes`**
+
+Genotypes with growth data at 45°C
+:::
+::::
+
+## The study {#the-study}
+
+:::: {.stat-grid}
+::: {.stat}
+**`r n_genotypes`**
+
+Sunflower genotypes
+:::
+::: {.stat}
+**`r nrow(dat)`**
+
+Records
+:::
+::: {.stat}
+**25, 40, 45°C**
+
+Recorded temperatures
+:::
+::::
+
+The dataset contains four replication identifiers for each genotype–temperature combination. The project author reports natural field conditions rather than controlled temperature treatments. The original protocol, exposure duration and experimental unit are unavailable. Consequently, this analysis describes observed patterns rather than causal temperature effects.
+
+::: {.overview-graphic}
+```{r}
+#| label: graphical-overview
+#| fig-alt: "Graphical abstract showing sunflower study records, recorded traits, R workflow and three principal findings."
+knitr::include_graphics(file.path(root, "figures", "graphical_abstract.png"), auto_pdf = FALSE)
+```
+:::
+
+## Explore the data {#explore-the-data}
+
+Choose a recorded temperature to explore the number of available measurements and their observed means. All values below are derived from the R summary table; they are not live field measurements or predictions.
+
+```{r}
+#| label: dashboard-source
+#| results: asis
+#| echo: false
+labels <- c(shoot_length_cm = "Shoot length", root_length_cm = "Root length",
+            germination_1 = "Germination 1", germination_2 = "Germination 2",
+            leaf_temp_c = "Leaf temperature", mortality_count = "Mortality count")
+units <- c(shoot_length_cm = "cm", root_length_cm = "cm",
+           germination_1 = "recorded count", germination_2 = "recorded count",
+           leaf_temp_c = "°C", mortality_count = "recorded count")
+dashboard <- summ[match(paste(rep(c(25,40,45), each = 6), rep(names(labels), 3)),
+                        paste(summ$temperature_c, summ$trait)), ]
+stopifnot(nrow(dashboard) == 18, !anyNA(dashboard$trait))
+cat('<div id="temperature-dashboard" class="data-dashboard">')
+cat('<div class="dashboard-interactive" hidden></div>')
+cat('<div class="dashboard-fallback"><table id="dashboard-data"><caption>Summary of available measurements by recorded temperature</caption>')
+cat('<thead><tr><th scope="col">Temperature (°C)</th><th scope="col">Trait</th><th scope="col">Available</th><th scope="col">Total</th><th scope="col">Mean</th><th scope="col">Unit</th></tr></thead><tbody>')
+for (i in seq_len(nrow(dashboard))) {
+  d <- dashboard[i, ]
+  mean_text <- if (is.na(d$mean)) "Not recorded" else sprintf("%.2f", d$mean)
+  cat(sprintf('<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>',
+      d$temperature_c, labels[d$trait], d$n_available, d$n_total, mean_text, units[d$trait]))
+}
+cat('</tbody></table></div></div>')
+```
+
+*Availability describes the proportion of records containing a measurement, not survival or germination percentage. Means describe available observations only.*
+
+### Compare temperatures and genotypes {#genotype-comparison}
+
+Explore all six traits for the full dataset or a selected genotype. Each genotype has four records at each temperature. Sample sizes and missing observations are shown explicitly.
+
+```{r}
+#| label: genotype-comparison-source
+#| results: asis
+#| echo: false
+cat('<div id="comparison-dashboard" class="data-dashboard"><div class="comparison-ui" hidden></div>')
+cat('<details class="source-table"><summary>View genotype-level source summaries</summary><div class="dashboard-fallback"><table id="genotype-data"><caption>Available observations and means by genotype, temperature and trait</caption>')
+cat('<thead><tr><th scope="col">Genotype</th><th scope="col">Temperature (°C)</th><th scope="col">Trait</th><th scope="col">Available</th><th scope="col">Total</th><th scope="col">Mean</th><th scope="col">Unit</th></tr></thead><tbody>')
+for (g in sort(unique(dat$genotype_id))) {
+  for (t in c(25, 40, 45)) {
+    subset <- dat[dat$genotype_id == g & dat$temperature_c == t, ]
+    stopifnot(nrow(subset) == 4)
+    for (v in names(labels)) {
+      x <- subset[[v]]
+      n <- sum(!is.na(x))
+      avg <- if (n == 0) "Not recorded" else sprintf("%.2f", mean(x, na.rm = TRUE))
+      cat(sprintf('<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>',
+          g, t, labels[v], n, nrow(subset), avg, units[v]))
+    }
+  }
+}
+cat('</tbody></table></div></details></div>')
+```
+
+*These descriptive comparisons do not establish a causal temperature response or rank genotype tolerance. The four replication identifiers are not confirmed to be independent experimental units.*
+
+## Three key findings
+
+### 1. Recorded mortality was higher at 45°C {#mortality .finding-section}
+
+::: {.finding-number}
+`r sprintf("%.2f", m40$mean)` → `r sprintf("%.2f", m45$mean)`
+
+[Mean recorded count · 40°C to 45°C]{.metric-label}
+:::
+
+Mean recorded mortality count was substantially higher at 45°C than at 40°C, with 56 records at each temperature. The pattern persisted when the two ambiguous non-germination records were excluded. Replication-level means also varied, and two replication identifiers at 45°C shared identical mortality profiles that require source confirmation.
+
+```{r}
+#| label: fig-mortality
+#| fig-cap: "Recorded mortality distributions and mean counts by replication identifier."
+#| fig-alt: "Blue and orange boxplots with observed mortality counts, and grouped bars showing higher mean counts at 45 degrees Celsius."
+fig("03_mortality_replication")
+```
+
+::: {.interpretation}
+**Interpretation.** The observed counts indicate more adverse outcomes at 45°C, but the initial number of seeds or plants has not been verified. They must not be interpreted as mortality percentages.
+:::
+
+### 2. Missing measurements change the interpretation of growth {#availability .finding-section}
+
+::: {.finding-number}
+`r sprintf("%.0f%%", s25$pct_available)` → `r sprintf("%.1f%%", s45$pct_available)`
+
+[Available shoot-length measurements · 25°C to 45°C]{.metric-label}
+:::
+
+Shoot and root measurements were available for all 56 records at 25°C, but only 15 at 45°C. At 45°C, all `r n_high_missing` records missing both growth measurements had recorded mortality counts of 9 or 10.
+
+```{r}
+#| label: fig-availability
+#| fig-cap: "Measurement availability by trait and recorded temperature. Missing values are retained rather than replaced by zero."
+#| fig-alt: "Heatmap showing that growth observations decline to 26.8 percent at 45 degrees Celsius and some traits were only recorded at particular temperatures."
+fig("01_measurement_availability")
+```
+
+The observed mean shoot length was higher at 45°C, but that mean describes only the available records. Restricting comparisons to the seven genotypes represented at all temperatures does not remove the potential selection among records within those genotypes.
+
+```{r}
+#| label: fig-growth
+#| fig-cap: "Distributions of observed shoot and root length. The sample sizes indicate how many measurements were available."
+#| fig-alt: "Boxplots showing observed seedling lengths and much smaller sample sizes at 45 degrees Celsius."
+fig("02_growth_distributions")
+```
+
+::: {.interpretation}
+**Interpretation.** Greater observed length does not establish improved growth or heat tolerance. The pattern may reflect selective measurement availability; the reason for missing values is not independently confirmed.
+:::
+
+### 3. Genotypes showed contrasting response profiles {#genotypes .finding-section}
+
+::: {.finding-number}
+`r n_growth_genotypes` of `r n_genotypes` genotypes
+
+[Paired growth records available at 45°C]{.metric-label}
+:::
+
+Only seven genotypes had paired shoot and root measurements at 45°C. G13 had the lowest mean recorded mortality count (4.00), whereas G03 had the greatest observed mean shoot length (5.90 cm) and G02 had the greatest observed mean root length (6.18 cm). These growth means are based on only two or three paired records per genotype.
+
+```{r}
+#| label: fig-profiles
+#| fig-cap: "Integrated growth and mortality profiles, including the number of available paired growth records."
+#| fig-alt: "Two scatterplots and a horizontal bar chart showing different genotype profiles and seven genotypes without growth measurements at 45 degrees Celsius."
+fig("06_growth_mortality_relationships")
+```
+
+::: {.interpretation}
+**Interpretation.** These genotypes are candidates for further investigation, not a validated ranking of heat tolerance.
+:::
+
+## What can we conclude? {#what-can-we-conclude}
+
+The key message is that growth and recorded mortality should be evaluated together with measurement availability. A temperature comparison based on observed growth alone can conceal the loss of measurements among highly affected records.
+
+The analysis is exploratory. Unknown measurement timing, potentially dependent replication identifiers, ambiguous mortality wording and unmeasured environmental conditions limit biological inference. Controlled and independently replicated studies would be needed to validate genotype tolerance.
+
+## Reproduce the analysis {#reproduce-the-analysis}
+
+The original workbook remains unchanged. The workflow produces 168 wide records and 1,008 record–trait rows; 14 checks passed and three findings were flagged for review. No failed checks were recorded. The master script runs eleven analytical scripts and checks 36 outputs, including eight figures in two formats.
+
+:::: {.workflow-grid}
+::: {.workflow-step}
+**01 · Restore**
+
+[Locked R environment](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/renv.lock)
+:::
+::: {.workflow-step}
+**02 · Analyze**
+
+[Master R script](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/run_analysis.R)
+:::
+::: {.workflow-step}
+**03 · Verify**
+
+[Successful independent run](https://github.com/humnatariq-uc/sunflower-data-analysis/actions/runs/47051595195)
+:::
+::::
+
+Open the RStudio project from the repository root and run:
+
+```{r}
+#| eval: false
+#| echo: true
+renv::restore()
+source("run_analysis.R")
+```
+
+The locked environment and GitHub Actions support independent verification. The code for this page reads the generated summaries and approved figures, rather than recalculating the analysis during rendering.
+
+## Figure library {#figure-library}
+
+All eight approved scientific figures are available in publication-quality PNG (600 DPI) and vector PDF formats, with the R source used to produce each figure.
+
+:::: {.figure-library}
+::: {.library-item}
+**01 · Measurement availability**
+
+[PNG](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/figures/publication/01_measurement_availability.png){.library-link} [PDF](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/figures/publication/01_measurement_availability.pdf){.library-link} [R code](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/scripts/10_figure_availability.R){.library-link}
+:::
+
+::: {.library-item}
+**02 · Observed growth distributions**
+
+[PNG](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/figures/publication/02_growth_distributions.png){.library-link} [PDF](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/figures/publication/02_growth_distributions.pdf){.library-link} [R code](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/scripts/11_figure_growth.R){.library-link}
+:::
+
+::: {.library-item}
+**03 · Recorded mortality and replication**
+
+[PNG](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/figures/publication/03_mortality_replication.png){.library-link} [PDF](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/figures/publication/03_mortality_replication.pdf){.library-link} [R code](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/scripts/12_figure_mortality.R){.library-link}
+:::
+
+::: {.library-item}
+**04 · Genotype growth heatmaps**
+
+[PNG](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/figures/publication/04_genotype_growth.png){.library-link} [PDF](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/figures/publication/04_genotype_growth.pdf){.library-link} [R code](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/scripts/13_figure_genotype_growth.R){.library-link}
+:::
+
+::: {.library-item}
+**05 · Relative growth differences**
+
+[PNG](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/figures/publication/05_relative_growth.png){.library-link} [PDF](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/figures/publication/05_relative_growth.pdf){.library-link} [R code](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/scripts/14_figure_relative_growth.R){.library-link}
+:::
+
+::: {.library-item}
+**06 · Integrated genotype profiles**
+
+[PNG](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/figures/publication/06_growth_mortality_relationships.png){.library-link} [PDF](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/figures/publication/06_growth_mortality_relationships.pdf){.library-link} [R code](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/scripts/15_figure_growth_mortality.R){.library-link}
+:::
+
+::: {.library-item}
+**07 · Germination and leaf temperature**
+
+[PNG](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/figures/publication/07_germination_leaf_temperature.png){.library-link} [PDF](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/figures/publication/07_germination_leaf_temperature.pdf){.library-link} [R code](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/scripts/16_figure_germination_leaf.R){.library-link}
+:::
+
+::: {.library-item}
+**08 · Trait associations**
+
+[PNG](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/figures/publication/08_trait_correlations.png){.library-link} [PDF](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/figures/publication/08_trait_correlations.pdf){.library-link} [R code](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/scripts/17_figure_correlations.R){.library-link}
+:::
+::::
+
+## Research resources
+
+| Resource | Access |
+|---|---|
+| Scientific report | [PDF](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/reports/final_report.pdf) · [Quarto source](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/reports/final_report.qmd) |
+| Original dataset | [Excel workbook](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/data/raw/sunflower_raw_data.xlsx) |
+| Data documentation | [Dataset provenance](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/data/metadata/data_source.md) · [Variable dictionary](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/data/metadata/data_dictionary.csv) |
+| R workflow | [Master script](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/run_analysis.R) · [Script index](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/scripts/README.md) · [Package lockfile](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/renv.lock) |
+| Results and figures | [Results](https://github.com/humnatariq-uc/sunflower-data-analysis/tree/main/results) · [Publication figures](https://github.com/humnatariq-uc/sunflower-data-analysis/tree/main/figures/publication) |
+| Automated verification | [Successful independent run](https://github.com/humnatariq-uc/sunflower-data-analysis/actions/runs/47051595195) |
+
+## Acknowledgments
+
+The author thanks Rizwana Qamar, Scientific Officer at the Oilseeds Research Institute, AARI, Faisalabad, Pakistan, for providing the dataset and permission to use it, and acknowledges the guidance received during AGP3141 at Pontificia Universidad Católica de Chile.
+
+A [related sunflower yield study by Qamar et al. (2023)](https://doi.org/10.22194/JGIAS/23.1087) provides research context but describes a separate trial. Its experimental details are not attributed to this dataset. The complete scientific bibliography is available in the full report.
+
+The website design draws on general dashboard and long-scroll patterns from the [Observable Framework examples](https://github.com/observablehq/framework/tree/main/examples) and [Quarto gallery](https://quarto.org/docs/gallery/). The layout, animation and interactive components were developed for this project; the landscape is illustrative, not a photograph of the study site.
+
+AI tools were used to support understanding, code, visualizations and report drafting. The author is responsible for reviewing the analysis and interpretations.
+
+
+::: {.site-end}
+Sunflower temperature-stress analysis · AGP3141 · Humna Tariq
+
+[Back to the top](#title-block-header)
+:::

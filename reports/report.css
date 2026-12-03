@@ -1,0 +1,111 @@
+/* Academic manuscript styling for the HTML report. */
+main#quarto-document-content {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #222;
+  font-size: 17px;
+  line-height: 1.65;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+#quarto-document-content section p,
+#quarto-document-content section li {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  orphans: 3;
+  widows: 3;
+}
+#quarto-document-content section p { margin: 0 0 1.05em; }
+#quarto-document-content section li { margin-bottom: 0.35em; }
+#quarto-document-content h1,
+#quarto-document-content h2,
+#quarto-document-content h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #263D2C;
+  font-weight: 700;
+  line-height: 1.28;
+  text-align: left;
+}
+#quarto-document-content h1 { font-size: 1.75em; margin: 1.55em 0 0.75em; }
+#quarto-document-content h2 { font-size: 1.35em; margin: 1.35em 0 0.65em; border-bottom: 0; }
+#quarto-document-content h3 { font-size: 1.15em; }
+#title-block-header {
+  padding: 0.5rem 0 1.3rem;
+  border-bottom: 1px solid #64745E;
+  margin-bottom: 1.5rem;
+}
+#title-block-header h1.title { font-size: 2.05em; line-height: 1.22; margin: 0 0 0.65em; }
+#title-block-header .subtitle { font-size: 1.05em; color: #515A50; }
+#title-block-header .quarto-title-meta { margin-top: 1rem; }
+#quarto-document-content a { color: #315B46; }
+#quarto-document-content figure { margin: 1.6rem 0; }
+#quarto-document-content figure img { max-width: 100%; height: auto; }
+#quarto-document-content figcaption,
+#quarto-document-content .quarto-float-caption-bottom {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.92em;
+  line-height: 1.45;
+  color: #333;
+  text-align: left;
+  margin-top: 0.65rem;
+}
+#quarto-document-content .quarto-float-tbl { margin: 1.5rem 0 0.35rem; }
+#quarto-document-content .quarto-float-caption-top,
+#quarto-document-content caption {
+  caption-side: top;
+  text-align: left;
+  color: #222;
+  font-weight: 600;
+  font-size: 0.96em;
+  line-height: 1.45;
+  padding: 0 0 0.55rem;
+}
+#quarto-document-content table {
+  width: 100%;
+  border-collapse: collapse !important;
+  border: none !important;
+  margin-bottom: 0.35rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.92em;
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1.4;
+}
+#quarto-document-content table > :not(caption) > * > * {
+  padding: 0.55rem 0.65rem;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #222;
+}
+#quarto-document-content table thead th {
+  border-top: 1.5px solid #222 !important;
+  border-bottom: 1px solid #222 !important;
+  font-weight: 700;
+  vertical-align: bottom;
+}
+#quarto-document-content table tbody tr:last-child td {
+  border-bottom: 1.5px solid #222 !important;
+}
+#quarto-document-content table th,
+#quarto-document-content table td { overflow-wrap: normal; }
+#quarto-document-content table tbody tr { break-inside: avoid; }
+#quarto-document-content .table-note p {
+  text-align: left;
+  font-size: 0.83em;
+  line-height: 1.45;
+  color: #414141;
+  margin-bottom: 1.4rem;
+}
+#quarto-document-content #refs { font-size: 0.94em; line-height: 1.5; }
+#quarto-document-content #refs .csl-entry { margin-bottom: 0.65em; overflow-wrap: anywhere; }
+@media (max-width: 650px) {
+  main#quarto-document-content { font-size: 16px; }
+  #title-block-header h1.title { font-size: 1.65em; }
+  #quarto-document-content section p,
+  #quarto-document-content section li { text-align: left; }
+  #quarto-document-content table { font-size: 0.86em; }
+}
+@media print {
+  #quarto-document-content { font-size: 11pt; color: #000; }
+  #quarto-document-content h1, #quarto-document-content h2 { break-after: avoid; color: #000; }
+  #quarto-document-content figure { break-inside: avoid; }
+}

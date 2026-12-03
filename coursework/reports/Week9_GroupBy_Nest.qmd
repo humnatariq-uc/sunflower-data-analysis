@@ -1,0 +1,309 @@
+
+---
+title: "Genotype Specific Temperature Responses in Sunflower"
+author: "Humna Tariq"
+format: html
+---
+
+## Introduction
+
+Temperature stress can affect sunflower seedling growth and development. In this activity, I explore how sunflower genotypes respond to different temperature treatments using R.
+
+The analysis demonstrates how group_by(), nest(), and map() can be used to organize experimental data and fit separate linear models for each genotype.
+
+## Research Question
+
+How does the relationship between temperature and shoot length differ among sunflower genotypes?
+
+## Objective
+
+To group sunflower observations by genotype, fit genotype-specific linear regression models, extract model coefficients and statistics, and visualize variation in temperature responses.
+
+## Experimental Data
+
+The experiment includes 14 sunflower genotypes, three temperature treatments (25, 40, and 45 degrees Celsius), and four replications.
+
+Missing observations will be examined before fitting the models.
+
+
+## Data Import and Setup
+
+The original sunflower dataset is imported directly from Excel. The tidyverse package is used for data manipulation and visualization, readxl for importing Excel files, and broom for extracting linear model results.
+
+```{r}
+#| label: setup-data
+
+library(tidyverse)
+library(readxl)
+library(broom)
+library(knitr)
+
+sunflower <- read_excel(
+  "../../data/raw/sunflower_raw_data.xlsx"
+)
+
+dim(sunflower)
+names(sunflower)
+```
+
+
+## Missing Data Assessment
+
+Before fitting the models, I examined missing shoot-length measurements across temperature treatments. This helps identify possible limitations in the regression analysis.
+
+```{r}
+#| label: missing-data
+
+sunflower |>
+  group_by(temperature_c) |>
+  summarise(
+    total = n(),
+    available_shoot = sum(!is.na(shoot_length_cm)),
+    missing_shoot = sum(is.na(shoot_length_cm)),
+    .groups = "drop"
+  ) |>
+  knitr::kable(
+    caption = "Shoot-length data availability by temperature"
+  )
+```
+
+Out of 168 observations, 44 shoot-length measurements are missing. At 25°C, all 56 measurements are available; at 40°C, 53 are available; and at 45°C, only 15 are available.
+
+Missing values will not be replaced with zero. The high missingness at 45°C is an important limitation when interpreting genotype-specific temperature responses.
+
+
+## Grouping and Nesting by Genotype
+
+I grouped the observations by sunflower genotype because my objective is to explore whether the relationship between temperature and shoot length differs among genotypes.
+
+The `group_by()` function identifies each genotype as a separate group, while `nest()` stores its observations in a nested dataset. This approach allows the same statistical model to be applied repeatedly without writing separate code for every genotype.
+
+Only observations with available shoot-length measurements are included in the regression analysis. The original dataset remains unchanged.
+
+```{r}
+#| label: genotype-nesting
+
+by_genotype <- sunflower |>
+  filter(!is.na(shoot_length_cm)) |>
+  group_by(genotype) |>
+  nest()
+
+
+by_genotype |>
+  ungroup() |>
+  mutate(n_observations = map_int(data, nrow)) |>
+  select(genotype, n_observations) |>
+  knitr::kable(
+    caption = "Number of available observations nested within each genotype"
+  )
+
+```
+
+
+## Genotype Specific Linear Models Using map()
+
+To explore whether the relationship between temperature and shoot length differs among sunflower genotypes, I fitted a separate linear regression model for each genotype.
+
+The `map()` function applies the same model to all nested datasets. This avoids writing 14 separate regression commands and makes the analysis reproducible.
+
+The model is exploratory because temperature was evaluated at only three treatment levels and some shoot-length observations are missing.
+
+```{r}
+#| label: genotype-models
+
+by_genotype_lm <- by_genotype |>
+  mutate(
+    model = map(
+      data,
+      ~ lm(shoot_length_cm ~ temperature_c, data = .x)
+    )
+  )
+
+by_genotype_lm |>
+  ungroup() |>
+  transmute(
+    genotype,
+    n_observations = map_int(data, nrow),
+    model_type = map_chr(model, ~ class(.x)[1])
+  ) |>
+  knitr::kable(
+    caption = "Linear regression models fitted separately for each sunflower genotype"
+  )
+```
+
+
+## Extracting Model Results Using tidy, glance and augment
+
+After fitting the genotype-specific linear models, I used functions from the broom package to extract and compare their results.
+
+- `tidy()` extracts regression coefficients and associated statistics.
+- `glance()` extracts model-level statistics, including R-squared.
+- `augment()` provides fitted values and residuals for individual observations.
+
+Using `map()` allows these functions to be applied consistently across all 14 models.
+
+```{r}
+#| label: extract-model-results
+
+models <- by_genotype_lm |>
+  mutate(
+    tidy = map(model, broom::tidy),
+    glance = map(model, broom::glance),
+    augment = map(model, broom::augment)
+  )
+
+coefficients <- models |>
+  ungroup() |>
+  select(genotype, tidy) |>
+  unnest(tidy)
+
+model_fit <- models |>
+  ungroup() |>
+  select(genotype, glance) |>
+  unnest(glance) |>
+  select(
+    genotype,
+    r.squared,
+    adj.r.squared,
+    p.value,
+    nobs
+  ) |>
+  arrange(desc(r.squared))
+
+knitr::kable(
+  coefficients,
+  digits = 4,
+  caption = "Regression coefficients for sunflower genotypes"
+)
+
+knitr::kable(
+  model_fit,
+  digits = 4,
+  caption = "Linear model performance by sunflower genotype"
+)
+```
+
+## Comparison of Model Performance Across Genotypes
+
+To explore differences in model performance, I compared the R-squared values from the genotype-specific linear models.
+
+R-squared represents the proportion of variation in observed shoot length explained by the fitted linear relationship with temperature. However, a higher R-squared does not necessarily indicate greater heat tolerance or better predictive performance on independent data.
+
+```{r}
+#| label: r-squared-plot
+#| fig-width: 9
+#| fig-height: 6
+#| fig-cap: "Comparison of linear model R-squared values across sunflower genotypes."
+
+ggplot(
+  model_fit,
+  aes(
+    x = r.squared,
+    y = reorder(factor(genotype), r.squared)
+  )
+) +
+  geom_point(
+    color = "steelblue",
+    size = 3
+  ) +
+  labs(
+    title = "Linear Model Fit Across Sunflower Genotypes",
+    subtitle = "Shoot length response to temperature",
+    x = expression(R^2),
+    y = "Sunflower genotype"
+  ) +
+  theme_minimal(base_size = 13)
+```
+
+### Interpretation
+
+Among the fitted models, genotypes 12, 11, and 8 showed relatively high R-squared values of approximately 0.840, 0.832, and 0.805, respectively.
+
+These results indicate that the fitted linear models explained a relatively high proportion of observed shoot-length variation for these genotypes. However, model fit alone cannot establish heat tolerance, and the results must be interpreted considering the substantial missing data at 45 degrees Celsius.
+
+
+
+## Genotype-Specific Temperature Response Patterns
+
+To examine the direction of the temperature response, I visualized the observed shoot-length measurements and fitted linear regression lines separately for each genotype.
+
+The `facet_wrap()` function creates a panel for each genotype, allowing comparisons without combining all observations into a single regression model.
+
+```{r}
+#| label: temperature-response-plot
+#| fig-width: 12
+#| fig-height: 9
+#| fig-cap: "Observed shoot length and fitted linear temperature responses across sunflower genotypes."
+
+sunflower |>
+  filter(!is.na(shoot_length_cm)) |>
+  ggplot(aes(
+    x = temperature_c,
+    y = shoot_length_cm
+  )) +
+  geom_point(
+    alpha = 0.6,
+    color = "steelblue",
+    position = position_jitter(
+      width = 0.3,
+      height = 0
+    )
+  ) +
+  geom_smooth(
+    method = "lm",
+    formula = y ~ x,
+    se = FALSE,
+    color = "firebrick"
+  ) +
+  facet_wrap(~ genotype, ncol = 4) +
+  labs(
+    title = "Temperature Response of Sunflower Genotypes",
+    subtitle = "Observed shoot length and fitted linear regression",
+    x = "Temperature (°C)",
+    y = "Shoot length (cm)"
+  ) +
+  theme_minimal(base_size = 12)
+```
+
+### Interpretation
+
+The genotype-specific panels reveal differences in the observed relationship between temperature and shoot length.
+
+The blue points represent individual observations, while the red lines summarize the fitted linear relationships.
+
+Some genotypes show positive temperature slopes. However, these relationships should not be interpreted as evidence that high temperatures improve sunflower growth because missing shoot-length observations are particularly common at 45 degrees Celsius.
+
+Furthermore, a linear model provides only a simplified description of the response across three experimental temperature levels.
+
+
+
+## Discussion
+
+This activity demonstrates how the combination of `group_by()`, `nest()`, and `map()` can simplify repeated statistical analyses. Grouping by genotype was appropriate because the objective was to explore genotype-specific responses to temperature. Nesting organized the observations into separate datasets, while mapping allowed the same linear model to be fitted consistently across all 14 genotypes.
+
+The `tidy()` function provided regression coefficients, while `glance()` summarized model fit using statistics such as R-squared. The `augment()` function was also used to obtain fitted values and residuals.
+
+The differences in regression slopes and R-squared values suggest that the observed temperature-response patterns are not identical across genotypes. However, these exploratory models do not constitute a formal statistical test of genotype-by-temperature interaction.
+
+### Limitations
+
+The analysis has several limitations. First, temperature was evaluated at only three levels, so a linear relationship may not adequately describe the underlying biological response.
+
+Second, 44 of the 168 shoot-length measurements were missing, including 41 measurements at 45 degrees Celsius. This substantial and uneven missingness may bias the estimated temperature-response relationships.
+
+Third, the analysis uses the available observations without replacing missing values with zero. Therefore, the models describe observed shoot-length measurements rather than the complete response of all seedlings, including those without measurable growth.
+
+Finally, R-squared describes model fit within the analyzed dataset and should not be interpreted as independent predictive accuracy or direct evidence of heat tolerance.
+
+## Conclusion
+
+The combined use of `group_by()`, `nest()`, `map()`, `tidy()`, and `glance()` provided an efficient and reproducible workflow for exploring genotype-specific temperature responses in sunflower.
+
+The approach avoided manually fitting 14 separate regression models and enabled systematic comparison of model coefficients and goodness-of-fit statistics.
+
+Although the results reveal differences in observed temperature-response patterns, conclusions about heat tolerance require further consideration of missing measurements, seedling mortality, and the experimental design.
+
+
+
+
+
