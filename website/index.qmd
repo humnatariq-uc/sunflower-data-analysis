@@ -9,7 +9,7 @@ format:
     css: site.css
     toc: true
     toc-title: On this page
-    toc-depth: 2
+    toc-depth: 3
     embed-resources: true
     code-fold: true
     code-tools: false
@@ -59,22 +59,50 @@ Environmental Data Visualization (AGP3141) · Pontificia Universidad Católica d
 :::
 
 ::: {.intro}
-High temperatures can threaten crop establishment. But what happens when the seedlings most affected by stress are also the ones for which growth measurements are missing? This study explores that question using sunflower (*Helianthus annuus* L.) records and an independently tested R workflow.
+**The central question.** What happens when the seedlings most affected by high temperatures are also the ones for which growth measurements are missing? Explore the evidence from sunflower (*Helianthus annuus* L.) records through an independently tested R workflow.
 :::
-
-```{r}
-#| label: graphical-overview
-#| fig-alt: "Graphical abstract showing sunflower study records, recorded traits, R workflow and three principal findings."
-knitr::include_graphics(file.path(root, "figures", "graphical_abstract.png"), auto_pdf = FALSE)
-```
 
 ::: {.resource-links}
-[Full scientific report (PDF)](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/reports/final_report.pdf) · [Source and data](https://github.com/humnatariq-uc/sunflower-data-analysis/tree/improvement/data-validation) · [Independent reproducibility test](https://github.com/humnatariq-uc/sunflower-data-analysis/actions/runs/47051595195)
+[Read the scientific report (PDF)](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/reports/final_report.pdf){.action-primary}
+
+[Explore code and data](https://github.com/humnatariq-uc/sunflower-data-analysis/tree/improvement/data-validation){.action-secondary}
+
+[Reproducibility](#reproduce-the-analysis){.action-secondary}
 :::
 
-## The study
+::: {.eyebrow}
+THE RESULTS AT A GLANCE
+:::
 
-::: {.stat-grid}
+:::: {.finding-grid}
+::: {.finding-card}
+[01 · Recorded mortality](#mortality)
+
+**`r sprintf("%.2f", m40$mean)` → `r sprintf("%.2f", m45$mean)`**
+
+Mean count at 40°C and 45°C
+:::
+
+::: {.finding-card}
+[02 · Growth measurements](#availability)
+
+**`r sprintf("%.0f%%", s25$pct_available)` → `r sprintf("%.1f%%", s45$pct_available)`**
+
+Availability at 25°C and 45°C
+:::
+
+::: {.finding-card}
+[03 · Genotype coverage](#genotypes)
+
+**`r n_growth_genotypes` of `r n_genotypes`**
+
+Genotypes with growth data at 45°C
+:::
+::::
+
+## The study {#the-study}
+
+:::: {.stat-grid}
 ::: {.stat}
 **`r n_genotypes`**
 
@@ -88,18 +116,28 @@ Records
 ::: {.stat}
 **25, 40, 45°C**
 
-Recorded conditions
+Recorded temperatures
 :::
-:::
+::::
 
 The dataset contains four replication identifiers for each genotype–temperature combination. The project author reports natural field conditions rather than controlled temperature treatments. The original protocol, exposure duration and experimental unit are unavailable. Consequently, this analysis describes observed patterns rather than causal temperature effects.
 
+::: {.overview-graphic}
+```{r}
+#| label: graphical-overview
+#| fig-alt: "Graphical abstract showing sunflower study records, recorded traits, R workflow and three principal findings."
+knitr::include_graphics(file.path(root, "figures", "graphical_abstract.png"), auto_pdf = FALSE)
+```
+:::
+
 ## Three key findings
 
-### 1. Recorded mortality was higher at 45°C
+### 1. Recorded mortality was higher at 45°C {#mortality .finding-section}
 
 ::: {.finding-number}
 `r sprintf("%.2f", m40$mean)` → `r sprintf("%.2f", m45$mean)`
+
+[Mean recorded count · 40°C to 45°C]{.metric-label}
 :::
 
 Mean recorded mortality count was substantially higher at 45°C than at 40°C, with 56 records at each temperature. The pattern persisted when the two ambiguous non-germination records were excluded. Replication-level means also varied, and two replication identifiers at 45°C shared identical mortality profiles that require source confirmation.
@@ -115,10 +153,12 @@ fig("03_mortality_replication")
 **Interpretation.** The observed counts indicate more adverse outcomes at 45°C, but the initial number of seeds or plants has not been verified. They must not be interpreted as mortality percentages.
 :::
 
-### 2. Missing measurements change the interpretation of growth
+### 2. Missing measurements change the interpretation of growth {#availability .finding-section}
 
 ::: {.finding-number}
 `r sprintf("%.0f%%", s25$pct_available)` → `r sprintf("%.1f%%", s45$pct_available)`
+
+[Available shoot-length measurements · 25°C to 45°C]{.metric-label}
 :::
 
 Shoot and root measurements were available for all 56 records at 25°C, but only 15 at 45°C. At 45°C, all `r n_high_missing` records missing both growth measurements had recorded mortality counts of 9 or 10.
@@ -143,10 +183,12 @@ fig("02_growth_distributions")
 **Interpretation.** Greater observed length does not establish improved growth or heat tolerance. The pattern may reflect selective measurement availability; the reason for missing values is not independently confirmed.
 :::
 
-### 3. Genotypes showed contrasting response profiles
+### 3. Genotypes showed contrasting response profiles {#genotypes .finding-section}
 
 ::: {.finding-number}
 `r n_growth_genotypes` of `r n_genotypes` genotypes
+
+[Paired growth records available at 45°C]{.metric-label}
 :::
 
 Only seven genotypes had paired shoot and root measurements at 45°C. G13 had the lowest mean recorded mortality count (4.00), whereas G03 had the greatest observed mean shoot length (5.90 cm) and G02 had the greatest observed mean root length (6.18 cm). These growth means are based on only two or three paired records per genotype.
@@ -162,15 +204,33 @@ fig("06_growth_mortality_relationships")
 **Interpretation.** These genotypes are candidates for further investigation, not a validated ranking of heat tolerance.
 :::
 
-## What can we conclude?
+## What can we conclude? {#what-can-we-conclude}
 
 The key message is that growth and recorded mortality should be evaluated together with measurement availability. A temperature comparison based on observed growth alone can conceal the loss of measurements among highly affected records.
 
 The analysis is exploratory. Unknown measurement timing, potentially dependent replication identifiers, ambiguous mortality wording and unmeasured environmental conditions limit biological inference. Controlled and independently replicated studies would be needed to validate genotype tolerance.
 
-## Reproduce the analysis
+## Reproduce the analysis {#reproduce-the-analysis}
 
 The original workbook remains unchanged. The workflow produces 168 wide records and 1,008 record–trait rows; 14 checks passed and three findings were flagged for review. No failed checks were recorded. The master script runs eleven analytical scripts and checks 36 outputs, including eight figures in two formats.
+
+:::: {.workflow-grid}
+::: {.workflow-step}
+**01 · Restore**
+
+[Locked R environment](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/renv.lock)
+:::
+::: {.workflow-step}
+**02 · Analyze**
+
+[Master R script](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/run_analysis.R)
+:::
+::: {.workflow-step}
+**03 · Verify**
+
+[Successful independent run](https://github.com/humnatariq-uc/sunflower-data-analysis/actions/runs/47051595195)
+:::
+::::
 
 Open the RStudio project from the repository root and run:
 
@@ -201,3 +261,10 @@ The author thanks Rizwana Qamar, Scientific Officer at the Oilseeds Research Ins
 A [related sunflower yield study by Qamar et al. (2023)](https://doi.org/10.22194/JGIAS/23.1087) provides research context but describes a separate trial. Its experimental details are not attributed to this dataset. The complete scientific bibliography is available in the full report.
 
 AI tools were used to support understanding, code, visualizations and report drafting. The author is responsible for reviewing the analysis and interpretations.
+
+
+::: {.site-end}
+Sunflower temperature-stress analysis · AGP3141 · Humna Tariq
+
+[Back to the top](#title-block-header)
+:::

@@ -1,54 +1,96 @@
-/* Accessible, single-page research narrative. */
+/* Sunflower research narrative — editorial, responsive and accessible. */
 :root {
-  --ink: #26352a;
-  --accent: #365c42;
-  --muted: #536157;
-  --rule: #d7dfd5;
-  --paper: #f4f7f2;
+  --ink: #20352c;
+  --accent: #2d6047;
+  --forest: #173e30;
+  --muted: #53645a;
+  --rule: #dce4dc;
+  --paper: #f4f7f1;
+  --gold: #eac25c;
 }
+html { scroll-behavior: smooth; }
+body.quarto-light { background: #f8faf7; }
 main#quarto-document-content {
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  color: var(--ink);
-  font-size: 17px;
-  line-height: 1.7;
+  color: var(--ink); font-size: 17px; line-height: 1.68;
+  padding-bottom: 2rem;
 }
 #title-block-header {
-  border-top: 5px solid var(--accent);
-  padding-top: 1.4rem;
-  border-bottom: 1px solid var(--rule);
-  margin-bottom: 1.25rem;
+  background: var(--forest); color: #fff;
+  border-top: 5px solid var(--gold); border-radius: 0 0 14px 14px;
+  padding: clamp(1.5rem,4vw,2.8rem); margin: 1rem 0 1.1rem;
+}
+#title-block-header::before {
+  content: "PLANT SCIENCE  /  REPRODUCIBLE RESEARCH";
+  display: block; color: #f6d87c; font-size: .75rem;
+  font-weight: 750; letter-spacing: .12em; margin-bottom: 1rem;
 }
 #title-block-header h1.title {
-  font-family: Georgia, serif;
-  font-size: clamp(2rem, 4vw, 3.1rem);
-  color: var(--ink);
-  line-height: 1.14;
-  font-weight: 700;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem,4.1vw,3.25rem); line-height: 1.12;
+  color: #fff; letter-spacing: -.025em; font-weight: 700; margin: 0;
 }
-#title-block-header .subtitle { color: var(--muted); font-size: 1.15rem; }
-.byline { color: var(--muted); font-size: 0.92rem; }
-.intro { font-size: 1.12rem; max-width: 76ch; }
-.resource-links { padding: 0.9rem 0; border-bottom: 1px solid var(--rule); font-size: 0.9rem; }
-#quarto-document-content h2 { font-family: Georgia, serif; font-size: 1.85rem; color: var(--ink); margin-top: 2.5rem; border-bottom: 1px solid var(--rule); padding-bottom: .45rem; }
-#quarto-document-content h3 { font-family: Georgia, serif; font-size: 1.45rem; margin-top: 2.2rem; color: var(--accent); }
-.stat-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1rem; margin: 1.25rem 0; }
-.stat { padding: 1rem 0; border-top: 2px solid var(--accent); }
-.stat p { margin: 0; }
-.stat strong { display: block; font-family: Georgia, serif; font-size: 1.8rem; line-height: 1.35; font-variant-numeric: tabular-nums; }
-.finding-number { font-family: Georgia, serif; font-size: clamp(1.9rem,4vw,2.7rem); font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; margin: .4rem 0; }
+#title-block-header .subtitle { color: #d6e6da; font-size: 1.1rem; line-height: 1.5; margin: .9rem 0 0; }
+#title-block-header .quarto-title-meta { margin-top: 1.2rem; display: block; }
+#title-block-header .quarto-title-meta-heading { color: #b6d0bf; font-size: .67rem; letter-spacing: .12em; }
+#title-block-header .quarto-title-meta-contents { color: #fff; font-weight: 600; }
+.byline { color: var(--muted); font-size: .85rem; font-weight: 600; }
+.intro { font-size: 1.12rem; max-width: 83ch; margin: 1.1rem 0; }
+.resource-links { display: flex; flex-wrap: wrap; gap: .55rem; margin: 1.15rem 0 2rem; align-items: center; }
+.resource-links p { margin: 0; display: contents; }
+#quarto-document-content a.action-primary,
+#quarto-document-content a.action-secondary {
+  display: inline-block; border-radius: 6px; padding: .68rem .95rem;
+  font-size: .86rem; font-weight: 650; text-decoration: none; border: 1px solid var(--forest);
+}
+#quarto-document-content a.action-primary { background: var(--forest); color: white; }
+#quarto-document-content a.action-secondary { background: #fff; color: var(--forest); border-color: #a7b9aa; }
+#quarto-document-content a.action-primary:hover { background: #2d6047; }
+#quarto-document-content a.action-secondary:hover { background: #eaf1e9; }
+.eyebrow { color: var(--accent); font-size: .72rem; font-weight: 800; letter-spacing: .14em; margin: 0 0 .6rem; }
+.eyebrow p { margin: 0; }
+.finding-grid,.stat-grid,.workflow-grid { display:grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .85rem; margin: .8rem 0 1.6rem; }
+.finding-card { background: #fff; border: 1px solid var(--rule); border-top: 3px solid var(--accent); border-radius: 8px; padding: 1.15rem .95rem; min-width: 0; }
+.finding-card p,.stat p,.workflow-step p { margin: 0; }
+.finding-card p:first-child { font-size: .79rem; font-weight: 700; margin-bottom: .7rem; }
+.finding-card strong { font-family: Georgia,serif; font-size: clamp(1.25rem,2.1vw,1.85rem); letter-spacing: -.045em; line-height: 1.35; display: block; color: var(--forest); font-variant-numeric: tabular-nums; }
+.finding-card p:last-child { margin-top: .4rem; color: var(--muted); font-size: .78rem; line-height: 1.4; }
+#quarto-document-content h2 { font-family: Georgia,serif; font-size: clamp(1.65rem,3vw,2.1rem); letter-spacing: -.018em; color: var(--forest); margin-top: 2.8rem; padding-bottom: .55rem; border-bottom: 1px solid var(--rule); }
+#quarto-document-content h3 { font-family: Georgia,serif; font-size: clamp(1.3rem,2.6vw,1.75rem); color: var(--forest); line-height: 1.3; margin: 0 0 1rem; }
+.stat { padding: .9rem 1rem; background: #e9f0e5; border-radius: 6px; font-size: .82rem; color: var(--muted); }
+.stat strong { color: var(--forest); display: block; font-family: Georgia,serif; font-size: clamp(1.3rem,2.5vw,1.85rem); font-variant-numeric: tabular-nums; line-height: 1.35; }
+.overview-graphic { background: #fff; border: 1px solid var(--rule); border-radius: 10px; padding: .7rem; margin: 1.25rem 0; }
+.overview-graphic p { margin-bottom: 0; }
+.finding-section { margin: 1.5rem 0; background: #fff; border: 1px solid var(--rule); border-radius: 12px; padding: clamp(1rem,2.8vw,1.8rem); }
+.finding-number { font-family: Georgia,serif; font-size: clamp(2rem,4vw,2.8rem); color: var(--accent); font-weight: 700; line-height: 1.12; letter-spacing: -.03em; font-variant-numeric: tabular-nums; margin: .5rem 0 1.1rem; }
 .finding-number p { margin: 0; }
-.interpretation { border-left: 3px solid var(--accent); padding: .3rem 0 .3rem 1rem; margin: 1rem 0 1.5rem; }
+.metric-label { display: block; font: 600 .8rem/1.4 system-ui,sans-serif; color: var(--muted); letter-spacing: 0; margin: .4rem 0 0; }
+.interpretation { background: var(--paper); border-left: 3px solid var(--accent); padding: .8rem 1rem; margin: 1rem 0 .2rem; font-size: .94rem; }
 .interpretation p { margin: 0; }
 #quarto-document-content a { color: #28583b; text-underline-offset: 3px; }
-#quarto-document-content figure { margin: 1.25rem 0; }
+#quarto-document-content a:focus-visible { outline: 3px solid #ba8714; outline-offset: 3px; }
+#quarto-document-content figure { margin: 1.5rem 0 1rem; }
 #quarto-document-content figure img { width: auto; max-width: 100%; height: auto; }
-#quarto-document-content figcaption { color: var(--muted); font-size: .88rem; line-height: 1.5; text-align: left; }
-#quarto-document-content table { font-size: .93rem; border-collapse: collapse; }
+#quarto-document-content figcaption { color: var(--muted); font-size: .84rem; line-height: 1.5; text-align: left; padding-top: .5rem; border-top: 1px solid var(--rule); }
+#quarto-document-content .cell-output-display { text-align: center; }
+#quarto-document-content .cell-output-display img { max-width: 100%; height: auto; }
+.workflow-step { border-top: 2px solid var(--accent); background: #fff; padding: 1rem; font-size: .9rem; border-radius: 0 0 6px 6px; }
+.workflow-step strong { display: block; margin-bottom: .3rem; color: var(--forest); }
+#quarto-document-content table { background: #fff; font-size: .9rem; border-collapse: collapse; }
 #quarto-document-content table th { border-top: 1.5px solid var(--ink); border-bottom: 1px solid var(--ink); }
 #quarto-document-content table tbody tr:last-child td { border-bottom: 1.5px solid var(--ink); }
 #quarto-document-content table td { border: none; }
-@media (max-width: 600px) {
-  main#quarto-document-content { font-size: 16px; }
-  .stat-grid { grid-template-columns: 1fr; gap: .25rem; }
-  .stat { padding: .65rem 0; }
+#quarto-document-content table th,#quarto-document-content table td { padding: .7rem .6rem; }
+#TOC { font-size: .83rem; }
+#TOC .nav-link.active { color: var(--accent); border-left-color: var(--accent); font-weight: 650; }
+.site-end { margin-top: 3rem; border-top: 1px solid var(--rule); padding-top: 1rem; font-size: .8rem; color: var(--muted); }
+@media (max-width: 700px) {
+ main#quarto-document-content { font-size: 16px; }
+ #title-block-header { padding: 1.25rem; }
+ .finding-grid,.stat-grid,.workflow-grid { grid-template-columns: 1fr; gap: .55rem; }
+ .finding-card { padding: .85rem; }
+ .finding-card strong { font-size: 1.65rem; }
+ .resource-links { gap: .45rem; }
+ .finding-section { padding: .85rem; }
 }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
