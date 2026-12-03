@@ -68,49 +68,55 @@ options(knitr.kable.NA = "—")
 
 ```{r}
 #| label: fig-study-design
-#| fig-cap: "Study design and reproducible analytical workflow. The diagram summarizes the recorded dataset, not a controlled growth-chamber experiment."
-#| fig-alt: "Three connected sections show 14 genotypes by three recorded temperatures by four replication identifiers, recorded growth and stress traits, and the R data validation, analysis and visualization workflow."
+#| fig-cap: "Graphical overview of the recorded dataset, analytical workflow and principal findings. Illustrations are schematic; field conditions were reported by the project author, and the original measurement protocol is unavailable."
+#| fig-alt: "Sunflower study structure, recorded traits, R analysis and findings on mortality, growth availability and genotype coverage."
 #| fig-width: 12
 #| fig-height: 4.6
 #| out-width: "100%"
-grid::grid.newpage()
-# Schematic based on the documented data structure; no simulated results.
-panel <- function(x, heading, lines, fill) {
-  grid::grid.rect(x = x, y = 0.52, width = 0.29, height = 0.83,
-                  gp = grid::gpar(fill = fill, col = "#6F8069", lwd = 1.3))
-  grid::grid.text(heading, x = x, y = 0.85,
-                  gp = grid::gpar(fontfamily = "serif", fontface = "bold",
-                                  fontsize = 19, col = "#263D2C"))
-  grid::grid.lines(x = c(x - 0.125, x + 0.125), y = c(0.78, 0.78),
-                   gp = grid::gpar(col = "#6F8069", lwd = 1))
-  for (i in seq_along(lines)) {
-    grid::grid.text(lines[i], x = x, y = 0.69 - (i - 1) * 0.117,
-                    gp = grid::gpar(fontfamily = "serif", fontsize = 17,
-                                    col = "#202720"))
+graphic <- file.path(root, "figures", "graphical_abstract.png")
+if (file.exists(graphic)) {
+  knitr::include_graphics(graphic)
+} else {
+  # Retain a reproducible overview until the approved image is added.
+  grid::grid.newpage()
+  # Schematic based on the documented data structure; no simulated results.
+  panel <- function(x, heading, lines, fill) {
+    grid::grid.rect(x = x, y = 0.52, width = 0.29, height = 0.83,
+                    gp = grid::gpar(fill = fill, col = "#6F8069", lwd = 1.3))
+    grid::grid.text(heading, x = x, y = 0.85,
+                    gp = grid::gpar(fontfamily = "serif", fontface = "bold",
+                                    fontsize = 19, col = "#263D2C"))
+    grid::grid.lines(x = c(x - 0.125, x + 0.125), y = c(0.78, 0.78),
+                     gp = grid::gpar(col = "#6F8069", lwd = 1))
+    for (i in seq_along(lines)) {
+      grid::grid.text(lines[i], x = x, y = 0.69 - (i - 1) * 0.117,
+                      gp = grid::gpar(fontfamily = "serif", fontsize = 17,
+                                      col = "#202720"))
+    }
   }
+  panel(0.16, "Study records",
+        c("14 sunflower genotypes", "25, 40 and 45°C",
+          "4 replication IDs per group", "168 records", "Natural field conditions*"),
+        "#F5F6F0")
+  panel(0.50, "Recorded traits",
+        c("Shoot and root lengths (cm)", "Germination 1 and 2 (counts)",
+          "Leaf temperature (°C)", "Recorded mortality count",
+          "Missing measurements retained"),
+        "#FFFFFF")
+  panel(0.84, "Analysis in R",
+        c("Data preparation and validation", "Exploratory summaries",
+          "Genotype response profiles", "Sensitivity and correlations",
+          "Reproducible figures and tables"),
+        "#F5F6F0")
+  for (x in c(0.33, 0.67)) {
+    grid::grid.lines(x = c(x - 0.021, x + 0.021), y = c(0.52, 0.52),
+      arrow = grid::arrow(length = grid::unit(0.13, "inches"), type = "closed"),
+      gp = grid::gpar(col = "#263D2C", fill = "#263D2C", lwd = 2))
+  }
+  grid::grid.text("*Field conditions reported by the project author; original protocol unavailable.",
+                  x = 0.5, y = 0.035,
+                  gp = grid::gpar(fontfamily = "serif", fontsize = 12, col = "#454545"))
 }
-panel(0.16, "Study records",
-      c("14 sunflower genotypes", "25, 40 and 45°C",
-        "4 replication IDs per group", "168 records", "Natural field conditions*"),
-      "#F5F6F0")
-panel(0.50, "Recorded traits",
-      c("Shoot and root lengths (cm)", "Germination 1 and 2 (counts)",
-        "Leaf temperature (°C)", "Recorded mortality count",
-        "Missing measurements retained"),
-      "#FFFFFF")
-panel(0.84, "Analysis in R",
-      c("Data preparation and validation", "Exploratory summaries",
-        "Genotype response profiles", "Sensitivity and correlations",
-        "Reproducible figures and tables"),
-      "#F5F6F0")
-for (x in c(0.33, 0.67)) {
-  grid::grid.lines(x = c(x - 0.021, x + 0.021), y = c(0.52, 0.52),
-    arrow = grid::arrow(length = grid::unit(0.13, "inches"), type = "closed"),
-    gp = grid::gpar(col = "#263D2C", fill = "#263D2C", lwd = 2))
-}
-grid::grid.text("*Field conditions reported by the project author; original protocol unavailable.",
-                x = 0.5, y = 0.035,
-                gp = grid::gpar(fontfamily = "serif", fontsize = 12, col = "#454545"))
 ```
 
 ## Abstract {.unnumbered}
