@@ -1,4 +1,14 @@
-# **Sunflower Growth Responses to Temperature Stress**
+# Sunflower Growth Responses to Temperature Stress
+
+> **Development branch — Stage 1: data preparation and validation.** The original workbook is the only analytical data source. Previous coursework and preliminary figures are retained below for reference; the final narrative and website are not yet implemented.
+
+**Start here:** [Stage 1 workflow and explanation](coursework/stage_01_data_preparation.md) · [Data provenance and open questions](data/metadata/data_source.md) · [Variable dictionary](data/metadata/data_dictionary.csv) · [Genotype dictionary](data/metadata/genotype_dictionary.csv) · [AI-use log](AI_USE.md).
+
+Run from the repository root: `Rscript scripts/07_prepare_validate.R` after installing `readxl`, `dplyr` and `tidyr`. Outputs are generated into `data/processed/` and `results/validation/`. Structural checks stop the workflow; scientific flags are retained for review.
+
+---
+
+## Previous coursework and preliminary analysis
 
 ![Sunflower experimental design and analysis workflow](figures/00_study_design_workflows.png)
 
