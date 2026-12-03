@@ -64,9 +64,9 @@ Environmental Data Visualization (AGP3141) · Pontificia Universidad Católica d
 :::
 
 ::: {.resource-links}
-[Read the scientific report (PDF)](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/reports/final_report.pdf){.action-primary}
+[Read the scientific report (PDF)](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/reports/final_report.pdf){.action-primary}
 
-[Explore code and data](https://github.com/humnatariq-uc/sunflower-data-analysis/tree/improvement/data-validation){.action-secondary}
+[Explore code and data](https://github.com/humnatariq-uc/sunflower-data-analysis/tree/main){.action-secondary}
 
 [Explore the interactive dashboard](#explore-the-data){.action-secondary}
 :::
@@ -280,12 +280,12 @@ The original workbook remains unchanged. The workflow produces 168 wide records 
 ::: {.workflow-step}
 **01 · Restore**
 
-[Locked R environment](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/renv.lock)
+[Locked R environment](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/renv.lock)
 :::
 ::: {.workflow-step}
 **02 · Analyze**
 
-[Master R script](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/run_analysis.R)
+[Master R script](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/run_analysis.R)
 :::
 ::: {.workflow-step}
 **03 · Verify**
@@ -313,49 +313,49 @@ All eight approved scientific figures are available in publication-quality PNG (
 ::: {.library-item}
 **01 · Measurement availability**
 
-[PNG](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/figures/publication/01_measurement_availability.png){.library-link} [PDF](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/figures/publication/01_measurement_availability.pdf){.library-link} [R code](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/scripts/10_figure_availability.R){.library-link}
+[PNG](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/figures/publication/01_measurement_availability.png){.library-link} [PDF](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/figures/publication/01_measurement_availability.pdf){.library-link} [R code](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/scripts/10_figure_availability.R){.library-link}
 :::
 
 ::: {.library-item}
 **02 · Observed growth distributions**
 
-[PNG](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/figures/publication/02_growth_distributions.png){.library-link} [PDF](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/figures/publication/02_growth_distributions.pdf){.library-link} [R code](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/scripts/11_figure_growth.R){.library-link}
+[PNG](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/figures/publication/02_growth_distributions.png){.library-link} [PDF](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/figures/publication/02_growth_distributions.pdf){.library-link} [R code](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/scripts/11_figure_growth.R){.library-link}
 :::
 
 ::: {.library-item}
 **03 · Recorded mortality and replication**
 
-[PNG](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/figures/publication/03_mortality_replication.png){.library-link} [PDF](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/figures/publication/03_mortality_replication.pdf){.library-link} [R code](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/scripts/12_figure_mortality.R){.library-link}
+[PNG](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/figures/publication/03_mortality_replication.png){.library-link} [PDF](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/figures/publication/03_mortality_replication.pdf){.library-link} [R code](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/scripts/12_figure_mortality.R){.library-link}
 :::
 
 ::: {.library-item}
 **04 · Genotype growth heatmaps**
 
-[PNG](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/figures/publication/04_genotype_growth.png){.library-link} [PDF](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/figures/publication/04_genotype_growth.pdf){.library-link} [R code](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/scripts/13_figure_genotype_growth.R){.library-link}
+[PNG](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/figures/publication/04_genotype_growth.png){.library-link} [PDF](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/figures/publication/04_genotype_growth.pdf){.library-link} [R code](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/scripts/13_figure_genotype_growth.R){.library-link}
 :::
 
 ::: {.library-item}
 **05 · Relative growth differences**
 
-[PNG](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/figures/publication/05_relative_growth.png){.library-link} [PDF](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/figures/publication/05_relative_growth.pdf){.library-link} [R code](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/scripts/14_figure_relative_growth.R){.library-link}
+[PNG](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/figures/publication/05_relative_growth.png){.library-link} [PDF](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/figures/publication/05_relative_growth.pdf){.library-link} [R code](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/scripts/14_figure_relative_growth.R){.library-link}
 :::
 
 ::: {.library-item}
 **06 · Integrated genotype profiles**
 
-[PNG](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/figures/publication/06_growth_mortality_relationships.png){.library-link} [PDF](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/figures/publication/06_growth_mortality_relationships.pdf){.library-link} [R code](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/scripts/15_figure_growth_mortality.R){.library-link}
+[PNG](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/figures/publication/06_growth_mortality_relationships.png){.library-link} [PDF](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/figures/publication/06_growth_mortality_relationships.pdf){.library-link} [R code](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/scripts/15_figure_growth_mortality.R){.library-link}
 :::
 
 ::: {.library-item}
 **07 · Germination and leaf temperature**
 
-[PNG](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/figures/publication/07_germination_leaf_temperature.png){.library-link} [PDF](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/figures/publication/07_germination_leaf_temperature.pdf){.library-link} [R code](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/scripts/16_figure_germination_leaf.R){.library-link}
+[PNG](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/figures/publication/07_germination_leaf_temperature.png){.library-link} [PDF](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/figures/publication/07_germination_leaf_temperature.pdf){.library-link} [R code](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/scripts/16_figure_germination_leaf.R){.library-link}
 :::
 
 ::: {.library-item}
 **08 · Trait associations**
 
-[PNG](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/figures/publication/08_trait_correlations.png){.library-link} [PDF](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/figures/publication/08_trait_correlations.pdf){.library-link} [R code](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/scripts/17_figure_correlations.R){.library-link}
+[PNG](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/figures/publication/08_trait_correlations.png){.library-link} [PDF](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/figures/publication/08_trait_correlations.pdf){.library-link} [R code](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/scripts/17_figure_correlations.R){.library-link}
 :::
 ::::
 
@@ -363,11 +363,11 @@ All eight approved scientific figures are available in publication-quality PNG (
 
 | Resource | Access |
 |---|---|
-| Scientific report | [PDF](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/reports/final_report.pdf) · [Quarto source](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/reports/final_report.qmd) |
-| Original dataset | [Excel workbook](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/data/raw/sunflower_raw_data.xlsx) |
-| Data documentation | [Dataset provenance](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/data/metadata/data_source.md) · [Variable dictionary](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/data/metadata/data_dictionary.csv) |
-| R workflow | [Master script](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/run_analysis.R) · [Script index](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/scripts/README.md) · [Package lockfile](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/renv.lock) |
-| Results and figures | [Results](https://github.com/humnatariq-uc/sunflower-data-analysis/tree/improvement/data-validation/results) · [Publication figures](https://github.com/humnatariq-uc/sunflower-data-analysis/tree/improvement/data-validation/figures/publication) |
+| Scientific report | [PDF](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/reports/final_report.pdf) · [Quarto source](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/reports/final_report.qmd) |
+| Original dataset | [Excel workbook](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/data/raw/sunflower_raw_data.xlsx) |
+| Data documentation | [Dataset provenance](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/data/metadata/data_source.md) · [Variable dictionary](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/data/metadata/data_dictionary.csv) |
+| R workflow | [Master script](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/run_analysis.R) · [Script index](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/scripts/README.md) · [Package lockfile](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/renv.lock) |
+| Results and figures | [Results](https://github.com/humnatariq-uc/sunflower-data-analysis/tree/main/results) · [Publication figures](https://github.com/humnatariq-uc/sunflower-data-analysis/tree/main/figures/publication) |
 | Automated verification | [Successful independent run](https://github.com/humnatariq-uc/sunflower-data-analysis/actions/runs/47051595195) |
 
 ## Acknowledgments

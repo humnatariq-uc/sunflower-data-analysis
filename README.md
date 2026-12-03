@@ -8,7 +8,7 @@ Pontificia Universidad Católica de Chile
 <p align="center">
   <a href="https://humnatariq-uc.github.io/sunflower-data-analysis/"><img alt="Open interactive research website" src="https://img.shields.io/badge/EXPLORE_LIVE_WEBSITE-173E30?style=for-the-badge"></a>
   <a href="reports/final_report.pdf"><img alt="Scientific report PDF" src="https://img.shields.io/badge/SCIENTIFIC_REPORT-PDF-D4A43C?style=for-the-badge"></a>
-  <a href="https://github.com/humnatariq-uc/sunflower-data-analysis/actions/workflows/reproduce.yml"><img alt="Reproduce sunflower analysis workflow" src="https://github.com/humnatariq-uc/sunflower-data-analysis/actions/workflows/reproduce.yml/badge.svg?branch=improvement%2Fdata-validation"></a>
+  <a href="https://github.com/humnatariq-uc/sunflower-data-analysis/actions/workflows/reproduce.yml"><img alt="Reproduce sunflower analysis workflow" src="https://github.com/humnatariq-uc/sunflower-data-analysis/actions/workflows/reproduce.yml/badge.svg?branch=main"></a>
 </p>
 
 **[Live research website](https://humnatariq-uc.github.io/sunflower-data-analysis/) · [Scientific report](reports/final_report.pdf) · [Data documentation](data/metadata/data_source.md) · [Reproduce the analysis](#reproduce-the-analysis)**

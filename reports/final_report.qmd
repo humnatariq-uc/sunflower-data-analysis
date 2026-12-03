@@ -476,7 +476,7 @@ source("run_analysis.R")
 
 ## Data import and preparation {.unnumbered}
 
-The original script imports mixed-format fields as text and converts numeric variables explicitly. The excerpt assumes that the workbook path and the project helper function have already been defined. [Complete source script](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/scripts/07_prepare_validate.R).
+The original script imports mixed-format fields as text and converts numeric variables explicitly. The excerpt assumes that the workbook path and the project helper function have already been defined. [Complete source script](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/scripts/07_prepare_validate.R).
 
 ```{r}
 #| eval: false
@@ -497,7 +497,7 @@ for (nm in numeric_cols) dat[[nm]] <- parse_numeric(raw[[nm]], nm)
 
 ## Exploratory data analysis {.unnumbered}
 
-The shared summary function computes available and missing counts and descriptive statistics for each group, preserving groups without measurements. The helper returns NA when there are too few values. [Complete source script](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/scripts/08_exploratory_analysis.R).
+The shared summary function computes available and missing counts and descriptive statistics for each group, preserving groups without measurements. The helper returns NA when there are too few values. [Complete source script](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/scripts/08_exploratory_analysis.R).
 
 ```{r}
 #| eval: false
@@ -536,7 +536,7 @@ by_genotype <- describe_traits(long, genotype_id, temperature_c, trait, unit)
 
 ## Measurement availability and mortality {.unnumbered}
 
-This excerpt examines whether availability of growth and leaf measurements varies with recorded mortality counts. [Complete source script](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/scripts/08_exploratory_analysis.R).
+This excerpt examines whether availability of growth and leaf measurements varies with recorded mortality counts. [Complete source script](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/scripts/08_exploratory_analysis.R).
 
 ```{r}
 #| eval: false
@@ -555,7 +555,7 @@ availability_by_mortality <- dat |>
 
 ## Genotype profiles and sensitivity analysis {.unnumbered}
 
-Genotype-specific means are calculated only for recorded observations. The second excerpt identifies the common genotypes used in the sensitivity analysis. [Complete source script](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/scripts/09_genotype_analysis.R).
+Genotype-specific means are calculated only for recorded observations. The second excerpt identifies the common genotypes used in the sensitivity analysis. [Complete source script](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/scripts/09_genotype_analysis.R).
 
 ```{r}
 #| eval: false
@@ -592,7 +592,7 @@ common_genotypes <- profiles |>
 
 ## Scientific visualization {.unnumbered}
 
-The availability heatmap uses measured availability as the fill variable. This excerpt omits the final theme and export commands, which remain in the complete script. [Complete source script](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/scripts/10_figure_availability.R).
+The availability heatmap uses measured availability as the fill variable. This excerpt omits the final theme and export commands, which remain in the complete script. [Complete source script](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/scripts/10_figure_availability.R).
 
 ```{r}
 #| eval: false
@@ -620,20 +620,20 @@ The following files are the authoritative implementation. The eight figure scrip
 
 | Source file | Purpose |
 |---|---|
-| [setup.R](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/setup.R) | Install missing direct R dependencies |
-| [run_analysis.R](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/run_analysis.R) | Master workflow and output verification |
-| [data_helpers.R](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/R/data_helpers.R) | Shared data preparation and validation helpers |
-| [07_prepare_validate.R](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/scripts/07_prepare_validate.R) | Import, validate and restructure the workbook |
-| [08_exploratory_analysis.R](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/scripts/08_exploratory_analysis.R) | Exploratory summaries and trait associations |
-| [09_genotype_analysis.R](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/scripts/09_genotype_analysis.R) | Integrated genotype and sensitivity analyses |
-| [10_figure_availability.R](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/scripts/10_figure_availability.R) | Measurement availability |
-| [11_figure_growth.R](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/scripts/11_figure_growth.R) | Growth distributions |
-| [12_figure_mortality.R](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/scripts/12_figure_mortality.R) | Mortality and replication summaries |
-| [13_figure_genotype_growth.R](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/scripts/13_figure_genotype_growth.R) | Genotype growth heatmaps |
-| [14_figure_relative_growth.R](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/scripts/14_figure_relative_growth.R) | Relative growth differences |
-| [15_figure_growth_mortality.R](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/scripts/15_figure_growth_mortality.R) | Integrated growth and mortality profiles |
-| [16_figure_germination_leaf.R](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/scripts/16_figure_germination_leaf.R) | Germination and leaf temperature |
-| [17_figure_correlations.R](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/scripts/17_figure_correlations.R) | Trait correlation heatmap |
-| [reproduce.yml](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/.github/workflows/reproduce.yml) | Independent automated reproducibility test |
+| [setup.R](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/setup.R) | Install missing direct R dependencies |
+| [run_analysis.R](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/run_analysis.R) | Master workflow and output verification |
+| [data_helpers.R](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/R/data_helpers.R) | Shared data preparation and validation helpers |
+| [07_prepare_validate.R](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/scripts/07_prepare_validate.R) | Import, validate and restructure the workbook |
+| [08_exploratory_analysis.R](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/scripts/08_exploratory_analysis.R) | Exploratory summaries and trait associations |
+| [09_genotype_analysis.R](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/scripts/09_genotype_analysis.R) | Integrated genotype and sensitivity analyses |
+| [10_figure_availability.R](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/scripts/10_figure_availability.R) | Measurement availability |
+| [11_figure_growth.R](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/scripts/11_figure_growth.R) | Growth distributions |
+| [12_figure_mortality.R](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/scripts/12_figure_mortality.R) | Mortality and replication summaries |
+| [13_figure_genotype_growth.R](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/scripts/13_figure_genotype_growth.R) | Genotype growth heatmaps |
+| [14_figure_relative_growth.R](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/scripts/14_figure_relative_growth.R) | Relative growth differences |
+| [15_figure_growth_mortality.R](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/scripts/15_figure_growth_mortality.R) | Integrated growth and mortality profiles |
+| [16_figure_germination_leaf.R](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/scripts/16_figure_germination_leaf.R) | Germination and leaf temperature |
+| [17_figure_correlations.R](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/scripts/17_figure_correlations.R) | Trait correlation heatmap |
+| [reproduce.yml](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/.github/workflows/reproduce.yml) | Independent automated reproducibility test |
 
-The [package lockfile](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/renv.lock) records the software environment; the [reproducibility guide](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/coursework/reproducibility.md) describes restoration and verification.
+The [package lockfile](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/renv.lock) records the software environment; the [reproducibility guide](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/main/coursework/reproducibility.md) describes restoration and verification.
