@@ -1,9 +1,8 @@
-# Dataset provenance and unresolved metadata
+# Dataset documentation
 
 ## Source
 - Sole analysis dataset: [sunflower_raw_data.xlsx](../raw/sunflower_raw_data.xlsx), sheet `data`.
-- Existing repository README attributes the workbook to a Research Officer associated with M.Phil. research at Ayub Agricultural Research Institute (AARI), Pakistan. This attribution still needs author verification.
-- The published sunflower yield paper discussed separately is **not** the source for this analysis. Do not import or combine its data.
+- The workbook was obtained through a research officer associated with M.Phil. research at Ayub Agricultural Research Institute (AARI), Pakistan. Source attribution and permission to publish require confirmation.
 - Workbook design represented in the file: 14 anonymous genotypes × 3 nominal temperatures (25, 40, 45 °C) × 4 replication identifiers = 168 records.
 - Original workbook is immutable for the analytical workflow. Missing values remain missing. The source already contains both raw and standardized mortality fields.
 

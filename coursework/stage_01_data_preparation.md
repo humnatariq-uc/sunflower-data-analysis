@@ -1,6 +1,6 @@
-# Stage 1 — Data preparation and validation
+# Data preparation and validation
 
-This development branch adds a new workflow without deleting, moving or overwriting the original workbook, figures, scripts or weekly reports. Earlier course work stays in its original location so existing relative paths continue to work.
+The workflow prepares the original sunflower workbook for exploratory analysis. It preserves raw observations, documents data quality and produces consistent analysis-ready tables.
 
 ## How to run
 
@@ -18,7 +18,7 @@ source("scripts/07_prepare_validate.R")
 
 Or use the terminal: `Rscript scripts/07_prepare_validate.R`.
 
-The workflow uses only the original repository Excel workbook; it does not read the published paper. Package versions are reported via sessionInfo(); a locked environment and website will be added in a later stage.
+The original Excel workbook is the only input dataset. Package versions are recorded using `sessionInfo()`.
 
 ## What the code does
 | Code concept | Why it is used |
@@ -45,12 +45,12 @@ The workflow uses only the original repository Excel workbook; it does not read 
 
 A FAIL stops preparation and writes the structural report when the data can be parsed. A REVIEW is not a failed structural check: it identifies an issue that requires scientific judgment. No flagged observations are deleted or imputed.
 
-## Learn and verify before proceeding
-1. Explain why genotype, temperature and replication form the experimental key.
-2. Inspect the raw and standardized mortality columns; discuss why non-germination is ambiguous.
+## Reviewing the outputs
+1. Check that genotype, temperature and replication uniquely identify each record.
+2. Inspect the raw and standardized mortality columns, particularly entries that refer to non-germination.
 3. Compare the output counts with the original workbook.
-4. Explain how a wide table becomes a long table and how dictionaries are joined.
+4. Check that the long-format dataset retains the expected records and trait labels.
 5. Check the 45 °C replication patterns and investigate recording/timing before making biological claims.
-6. Update the metadata with confirmed definitions and record your own review in AI_USE.md.
+6. Update the metadata once variable definitions and experimental procedures are confirmed.
 
-Do not use mortality percentages or call genotypes heat-tolerant until the protocol and limitations have been assessed. The next stage will focus on EDA and the three-finding narrative.
+Do not use mortality percentages or call genotypes heat-tolerant until the protocol and limitations have been assessed.
