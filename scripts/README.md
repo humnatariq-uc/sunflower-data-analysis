@@ -25,5 +25,8 @@ Run after data preparation and analysis:
 | 3. Mortality and replication variability | [12_figure_mortality.R](12_figure_mortality.R) |
 | 4. Genotype growth heatmaps | [13_figure_genotype_growth.R](13_figure_genotype_growth.R) |
 | 5. Relative growth differences | [14_figure_relative_growth.R](14_figure_relative_growth.R) |
+| 6. Integrated growth and mortality | [15_figure_growth_mortality.R](15_figure_growth_mortality.R) |
+| 7. Germination and leaf temperature | [16_figure_germination_leaf.R](16_figure_germination_leaf.R) |
+| 8. Trait correlations | [17_figure_correlations.R](17_figure_correlations.R) |
 
 Figures are exported as 600 DPI PNG and vector PDF files in `figures/publication/`.
