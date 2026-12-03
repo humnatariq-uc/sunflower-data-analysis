@@ -83,4 +83,4 @@ source("scripts/06_additional_eda_figures.R")
 The analysis is descriptive. Measurements are unevenly available across treatments, and the experimental unit, mortality denominator and measurement timing require confirmation. No missing measurements are replaced with zero.
 
 
-*AI disclosure: ChatGPT assisted with repository organization, R code development, exploratory analysis planning, visualization design and documentation.*
+*AI tools were used to support understanding and improve code, analysis, visualizations and documentation.*
