@@ -24,5 +24,6 @@ Run after data preparation and analysis:
 | 1. Measurement availability | [10_figure_availability.R](10_figure_availability.R) |
 | 2. Growth distributions | [11_figure_growth.R](11_figure_growth.R) |
 | 3. Mortality and replication variability | [12_figure_mortality.R](12_figure_mortality.R) |
+| 4. Genotype growth heatmaps | [13_figure_genotype_growth.R](13_figure_genotype_growth.R) |
 
 Figures are exported as 600 DPI PNG and vector PDF files in `figures/publication/`.
