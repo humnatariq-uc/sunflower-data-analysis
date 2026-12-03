@@ -1,18 +1,32 @@
-# Sunflower Growth Responses to Temperature Stress
+<h1 align="center">Exploring Sunflower Genotypic Responses to Temperature Stress through Reproducible Data Analysis and Visualization in R</h1>
 
 **Humna Tariq** · Environmental Data Visualization · Pontificia Universidad Católica de Chile
 
 ![Experimental design and analysis workflow](figures/00_study_design_workflows.png)
 
-## Overview
+## Introduction
 
-Seedling establishment is an important stage in sunflower development. This project explores how root and shoot growth vary among sunflower genotypes observed under three recorded temperature conditions, considering mortality and the availability of growth measurements when interpreting their responses.
+Sunflower (*Helianthus annuus* L.) is an important oilseed crop whose establishment and early growth are sensitive to environmental conditions, particularly temperature and water availability. Elevated temperatures can inhibit germination and seedling development, potentially compromising crop establishment ([Gay et al., 1991](https://doi.org/10.1016/0098-8472(91)90070-5); [Haj Sghaier et al., 2023](https://doi.org/10.3390/agriculture13030608)). Seedling responses under elevated temperatures may also vary with seed condition and management practices ([Catiempo et al., 2021](https://doi.org/10.17221/163/2021-PSE)). This project explores variation among 14 sunflower genotypes under three recorded temperature conditions (25, 40 and 45°C) using reproducible data analysis and visualization techniques in R. By examining growth, germination, leaf temperature, recorded mortality and measurement availability, the study aims to characterize contrasting genotypic response patterns and improve the interpretation of temperature-associated stress.
 
-## Research questions
+## Research question
 
-1. How do recorded root and shoot lengths vary across temperatures and genotypes?
-2. How does mortality differ between the two high-temperature treatments?
-3. How does measurement availability affect the interpretation of growth under heat stress?
+How do sunflower genotypes differ in their growth and recorded mortality across temperature conditions, and how does measurement availability influence the interpretation of these responses?
+
+## Exploratory hypothesis
+
+Sunflower genotypes exhibit contrasting responses to elevated temperatures, with greater recorded mortality and differences in seedling growth under extreme heat conditions.
+
+This expectation is exploratory because the dataset has already been examined.
+
+## General objective
+
+To characterize sunflower genotypic responses to temperature stress using reproducible exploratory data analysis and visualization in R.
+
+## Specific objectives
+
+1. To characterize variation in seedling growth, germination, leaf temperature and recorded mortality across available temperature conditions.
+2. To assess measurement availability and its implications for interpreting sunflower responses to elevated temperatures.
+3. To identify contrasting genotypic response profiles by integrating growth and recorded mortality measurements.
 
 ## Dataset
 
@@ -55,7 +69,7 @@ Additional exploratory figures are available in [figures/](figures/) and support
 | [`scripts/`](scripts/README.md) | Data preparation and analysis scripts |
 | `figures/` | Exploratory visualizations |
 | `results/` | Summary tables and validation outputs |
-| `reports/` | Quarto reports |
+| `reports/` | Quarto reports and [bibliography](reports/references.bib) |
 | [`coursework/`](coursework/README.md) | Previous course activities and preparation guide |
 
 ## Reproducing the analysis
