@@ -1,14 +1,15 @@
+# Historical coursework script; superseded by run_analysis.R.
+# Run only from the repository root. Writes to the historical archive.
 
 # =====================================================
 # Sunflower Temperature Stress Analysis
-# Figure 1: Shoot Length Across Temperatures
+# Figure 2: Root Length Across Temperatures
 # =====================================================
 
-# Load required packages
 library(readxl)
 library(ggplot2)
 
-# Import original dataset
+# Import data
 df <- read_excel("data/raw/sunflower_raw_data.xlsx")
 
 # Set temperature order
@@ -17,12 +18,14 @@ df$temperature_c <- factor(
   levels = c(25, 40, 45)
 )
 
-# Create the figure
-p1 <- ggplot(
+# Create root length boxplot
+p2 <- ggplot(
   df,
-  aes(x = temperature_c,
-      y = shoot_length_cm,
-      fill = temperature_c)
+  aes(
+    x = temperature_c,
+    y = root_length_cm,
+    fill = temperature_c
+  )
 ) +
   geom_boxplot(
     width = 0.55,
@@ -40,9 +43,9 @@ p1 <- ggplot(
     )
   ) +
   labs(
-    title = "Effect of Temperature on Sunflower Shoot Length",
+    title = "Effect of Temperature on Sunflower Root Length",
     x = "Temperature (°C)",
-    y = "Shoot length (cm)"
+    y = "Root length (cm)"
   ) +
   theme_bw(base_size = 15, base_family = "serif") +
   theme(
@@ -58,13 +61,13 @@ p1 <- ggplot(
     legend.position = "none"
   )
 
-# Display figure
-print(p1)
+# Display graph
+print(p2)
 
-# Save figure to project folder
+# Save high-resolution figure
 ggsave(
-  filename = "figures/01_shoot_length_temperature.png",
-  plot = p1,
+  filename = "coursework/early-analysis/figures/02_root_length_temperature.png",
+  plot = p2,
   width = 8,
   height = 6,
   dpi = 300,

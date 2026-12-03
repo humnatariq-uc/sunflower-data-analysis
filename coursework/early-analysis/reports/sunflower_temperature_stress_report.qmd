@@ -5,6 +5,9 @@ format: html
 editor: visual
 ---
 
+> Historical coursework report, superseded by the final scientific report. The early study-design illustration and terminology are not a verified reconstruction of the field protocol. Use the final report for current conclusions.
+
+
 ## Introduction
 
 Temperature stress can influence seedling establishment and early plant growth. Understanding how sunflower genotypes respond to different temperature conditions is important for exploring variation in growth characteristics.

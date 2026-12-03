@@ -1,3 +1,5 @@
+# Historical coursework script; superseded by run_analysis.R.
+# Run only from the repository root. Writes to the historical archive.
 # =====================================================
 # Sunflower Temperature Stress Analysis
 # Descriptive Statistics: Shoot and Root Length
@@ -42,7 +44,7 @@ print(descriptive_table)
 # Save results as CSV
 write.csv(
   descriptive_table,
-  "results/descriptive_statistics_temperature.csv",
+  "coursework/early-analysis/results/descriptive_statistics_temperature.csv",
   row.names = FALSE
 )
 

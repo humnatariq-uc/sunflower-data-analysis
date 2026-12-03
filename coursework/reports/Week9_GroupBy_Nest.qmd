@@ -39,7 +39,7 @@ library(broom)
 library(knitr)
 
 sunflower <- read_excel(
-  "../data/raw/sunflower_raw_data.xlsx"
+  "../../data/raw/sunflower_raw_data.xlsx"
 )
 
 dim(sunflower)

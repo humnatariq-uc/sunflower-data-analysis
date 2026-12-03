@@ -1,3 +1,5 @@
+# Historical coursework script; superseded by run_analysis.R.
+# Run only from the repository root. Writes to the historical archive.
 
 # ============================================================
 # SUNFLOWER TEMPERATURE STRESS ANALYSIS
@@ -37,8 +39,8 @@ if (!file.exists(input_file)) {
   stop("Dataset not found. Open the correct RStudio project.")
 }
 
-dir.create("figures", showWarnings = FALSE, recursive = TRUE)
-dir.create("results", showWarnings = FALSE, recursive = TRUE)
+dir.create("coursework/early-analysis/figures", showWarnings = FALSE, recursive = TRUE)
+dir.create("coursework/early-analysis/results", showWarnings = FALSE, recursive = TRUE)
 
 df <- read_excel(input_file)
 
@@ -120,7 +122,7 @@ theme_science <- function(base_size = 16) {
 # Use a new filename when an older PNG is open in Photos
 save_figure <- function(plot, filename,
                         width = 12, height = 8) {
-  output_path <- file.path("figures", filename)
+  output_path <- file.path("coursework/early-analysis/figures", filename)
   
   tryCatch(
     {
@@ -271,7 +273,7 @@ heatmap_data <- growth_long %>%
 # Save supporting data
 write.csv(
   heatmap_data,
-  "results/genotype_temperature_growth_summary.csv",
+  "coursework/early-analysis/results/genotype_temperature_growth_summary.csv",
   row.names = FALSE
 )
 
@@ -430,7 +432,7 @@ completeness_data <- df %>%
 # Save supporting data
 write.csv(
   completeness_data,
-  "results/data_completeness_temperature.csv",
+  "coursework/early-analysis/results/data_completeness_temperature.csv",
   row.names = FALSE
 )
 
@@ -517,7 +519,7 @@ cat("\nFIGURE GENERATION COMPLETED.\n")
 cat("\nFigures:\n")
 print(
   list.files(
-    "figures",
+    "coursework/early-analysis/figures",
     pattern = "^0[345]_.*\\.png$"
   )
 )
@@ -525,7 +527,7 @@ print(
 cat("\nSupporting tables:\n")
 print(
   list.files(
-    "results",
+    "coursework/early-analysis/results",
     pattern = "genotype_temperature|data_completeness"
   )
 )

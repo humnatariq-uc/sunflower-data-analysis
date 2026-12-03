@@ -59,7 +59,7 @@ The analysis addresses three objectives:
 2. Evaluate measurement availability and its implications for interpretation.
 3. Identify contrasting genotype profiles by integrating observed growth and recorded mortality.
 
-The original workbook is preserved. Processed datasets use anonymous identifiers G01–G14 and retain missing measurements as missing, not zero. See the [variable dictionary](data/metadata/data_dictionary.csv), [genotype dictionary](data/metadata/genotype_dictionary.csv) and [dataset provenance](data/metadata/data_source.md).
+The original workbook is preserved. Earlier coursework is separated in the [historical analysis archive](coursework/early-analysis/README.md); only the current analytical pipeline is used for final results. Processed datasets use anonymous identifiers G01–G14 and retain missing measurements as missing, not zero. See the [variable dictionary](data/metadata/data_dictionary.csv), [genotype dictionary](data/metadata/genotype_dictionary.csv) and [dataset provenance](data/metadata/data_source.md).
 
 ## Reproduce the analysis
 
@@ -117,7 +117,7 @@ sunflower-data-analysis/
 ├── reports/          Scientific report and bibliography
 ├── website/          Quarto source, CSS and interactive components
 ├── docs/             Published GitHub Pages HTML
-├── coursework/       Earlier activities and analytical documentation
+├── coursework/       Earlier activities, archive and analytical documentation
 ├── .github/workflows/ Automated reproducibility checks
 ├── renv.lock         Locked package versions
 └── run_analysis.R    Master analytical workflow
