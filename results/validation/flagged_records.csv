@@ -1,0 +1,4 @@
+"record_id","genotype","temperature_c","replication","mortality_raw","mortality_count","expected_mortality_count","shoot_length_cm","root_length_cm","ambiguous_mortality","unrecognized_mortality","count_mismatch","raw_count_missing_mismatch","complete_count_with_growth"
+"T40_G09_R02",9,40,2,"all dead",10,10,1,NA,FALSE,FALSE,FALSE,FALSE,TRUE
+"T40_G09_R04",9,40,4,"all dead/ not germinate",10,NA,1.26666666666667,1.93333333333333,TRUE,FALSE,FALSE,FALSE,TRUE
+"T40_G10_R04",10,40,4,"all dead/ not germinate",10,NA,2.66666666666667,2.37777777777778,TRUE,FALSE,FALSE,FALSE,TRUE
