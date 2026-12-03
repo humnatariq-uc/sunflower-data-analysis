@@ -7,7 +7,8 @@ format:
   html:
     theme: cosmo
     css: site.css
-    toc: true
+    include-after-body: site-interactions.html
+    toc: false
     toc-title: On this page
     toc-depth: 3
     embed-resources: true
@@ -15,8 +16,8 @@ format:
     code-tools: false
     fig-cap-location: bottom
     grid:
-      body-width: 1000px
-      margin-width: 220px
+      body-width: 1120px
+      margin-width: 0px
 execute:
   echo: false
   warning: false
@@ -67,7 +68,7 @@ Environmental Data Visualization (AGP3141) · Pontificia Universidad Católica d
 
 [Explore code and data](https://github.com/humnatariq-uc/sunflower-data-analysis/tree/improvement/data-validation){.action-secondary}
 
-[Reproducibility](#reproduce-the-analysis){.action-secondary}
+[Explore the interactive dashboard](#explore-the-data){.action-secondary}
 :::
 
 ::: {.eyebrow}
@@ -129,6 +130,38 @@ The dataset contains four replication identifiers for each genotype–temperatur
 knitr::include_graphics(file.path(root, "figures", "graphical_abstract.png"), auto_pdf = FALSE)
 ```
 :::
+
+## Explore the data {#explore-the-data}
+
+Choose a recorded temperature to explore the number of available measurements and their observed means. All values below are derived from the R summary table; they are not live field measurements or predictions.
+
+```{r}
+#| label: dashboard-source
+#| results: asis
+#| echo: false
+labels <- c(shoot_length_cm = "Shoot length", root_length_cm = "Root length",
+            germination_1 = "Germination 1", germination_2 = "Germination 2",
+            leaf_temp_c = "Leaf temperature", mortality_count = "Mortality count")
+units <- c(shoot_length_cm = "cm", root_length_cm = "cm",
+           germination_1 = "recorded count", germination_2 = "recorded count",
+           leaf_temp_c = "°C", mortality_count = "recorded count")
+dashboard <- summ[match(paste(rep(c(25,40,45), each = 6), rep(names(labels), 3)),
+                        paste(summ$temperature_c, summ$trait)), ]
+stopifnot(nrow(dashboard) == 18, !anyNA(dashboard$trait))
+cat('<div id="temperature-dashboard" class="data-dashboard">')
+cat('<div class="dashboard-interactive" hidden></div>')
+cat('<div class="dashboard-fallback"><table id="dashboard-data"><caption>Summary of available measurements by recorded temperature</caption>')
+cat('<thead><tr><th scope="col">Temperature (°C)</th><th scope="col">Trait</th><th scope="col">Available</th><th scope="col">Total</th><th scope="col">Mean</th><th scope="col">Unit</th></tr></thead><tbody>')
+for (i in seq_len(nrow(dashboard))) {
+  d <- dashboard[i, ]
+  mean_text <- if (is.na(d$mean)) "Not recorded" else sprintf("%.2f", d$mean)
+  cat(sprintf('<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>',
+      d$temperature_c, labels[d$trait], d$n_available, d$n_total, mean_text, units[d$trait]))
+}
+cat('</tbody></table></div></div>')
+```
+
+*Availability describes the proportion of records containing a measurement, not survival or germination percentage. Means describe available observations only.*
 
 ## Three key findings
 

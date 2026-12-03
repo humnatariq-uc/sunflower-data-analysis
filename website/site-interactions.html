@@ -1,0 +1,129 @@
+<script>
+(function () {
+  "use strict";
+  function init() {
+    const main = document.querySelector("#quarto-document-content");
+    const header = document.querySelector("#title-block-header");
+    if (!main || !header) return;
+
+    // All illustration shapes are decorative, not a reconstruction of the study site.
+    const scene = document.createElement("div");
+    scene.className = "field-scene";
+    scene.setAttribute("aria-hidden", "true");
+    const petals = Array.from({length: 16}, (_,i) =>
+      '<ellipse cx="0" cy="-19" rx="5.2" ry="13" fill="' +
+      (i%2 ? '#efb63b' : '#ffd66b') + '" transform="rotate(' + (i*22.5) + ')"/>').join("");
+    const seeds = Array.from({length: 26}, (_,i) => {
+      const angle = i*2.39996, r = Math.sqrt(i/26)*10;
+      return '<circle cx="' + (Math.cos(angle)*r).toFixed(2) + '" cy="' + (Math.sin(angle)*r).toFixed(2) + '" r="1.1" fill="#b47d3f" opacity=".75"/>';
+    }).join("");
+    const flowers = [];
+    for (let row=0;row<3;row++) {
+      for (let i=0;i<11;i++) {
+        const x = 18+i*42+(row%2)*15, y = 170+row*34+(i%3)*5;
+        const scale = .47+row*.28+(i%4)*.04;
+        flowers.push('<g transform="translate('+x+' '+y+') scale('+scale+')"><g class="sway" style="animation-delay:'+(-i*.46-row*.83)+'s;animation-duration:'+(4.7+(i%5)*.4)+'s"><use href="#sunflower-plant"/></g></g>');
+      }
+    }
+    scene.innerHTML = '<svg viewBox="0 0 460 270" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs>'+
+      '<linearGradient id="field-sky" x2="0" y2="1"><stop stop-color="#254e40"/><stop offset="1" stop-color="#91a66f"/></linearGradient>'+
+      '<radialGradient id="sun-halo"><stop stop-color="#ffecad" stop-opacity=".72"/><stop offset="1" stop-color="#ffdf8b" stop-opacity="0"/></radialGradient>'+
+      '<g id="sunflower-plant"><path d="M0 0 Q-5 -35 0 -82" stroke="#40623a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-2 -28 Q-36 -49 -37 -31 Q-22 -16 -2 -28 M-1 -49 Q31 -68 33 -51 Q18 -36 -1 -49" fill="#63924d"/><path d="M-2 -28 L-29 -34 M-1 -49 L27 -54" stroke="#91b06a" stroke-width="1" fill="none"/><g transform="translate(0 -84)">'+petals+'<circle r="13.4" fill="#624126"/>'+seeds+'</g></g></defs>'+
+      '<rect width="460" height="270" fill="url(#field-sky)"/><g class="sun-motion"><circle cx="328" cy="70" r="75" fill="url(#sun-halo)"/><circle cx="328" cy="70" r="30" fill="#ffe6a1"/></g>'+
+      '<path d="M0 156 Q83 101 184 141 T350 124 T460 139 V270 H0Z" fill="#648458"/><path d="M0 189 Q130 132 250 176 T460 158 V270 H0Z" fill="#476e42"/><path d="M0 230 Q122 184 255 217 T460 195 V270 H0Z" fill="#365b3c"/>'+flowers.join("")+
+      '<path d="M0 258 Q120 241 255 260 T460 248 V270 H0Z" fill="#294d36" opacity=".9"/></svg>';
+    header.append(scene);
+    const motion = document.createElement("button");
+    motion.className = "motion-toggle";
+    motion.type = "button";
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let paused = reduce.matches;
+    function setMotion() {
+      scene.classList.toggle("paused", paused);
+      motion.textContent = paused ? "Play animation" : "Pause animation";
+      motion.setAttribute("aria-pressed", String(paused));
+    }
+    motion.addEventListener("click", () => {paused = !paused; setMotion();});
+    if (reduce.addEventListener) reduce.addEventListener("change", e => {paused=e.matches;setMotion();});
+    header.append(motion);
+    setMotion();
+
+    const nav = document.createElement("nav");
+    nav.className = "research-nav";
+    nav.setAttribute("aria-label","Research navigation");
+    nav.innerHTML = '<a class="site-brand" href="#title-block-header"><span class="brand-sun" aria-hidden="true">✳</span> Sunflower study</a><div class="nav-items"><a href="#the-study">Study</a><a href="#explore-the-data">Dashboard</a><a href="#three-key-findings">Findings</a><a href="#reproduce-the-analysis">Methods</a><a href="#research-resources">Resources</a></div>';
+    const progress = document.createElement("div");
+    progress.className="reading-progress";
+    progress.setAttribute("aria-hidden","true");
+    progress.innerHTML="<span></span>";
+    nav.append(progress);
+    document.body.prepend(nav);
+    const navLinks = Array.from(nav.querySelectorAll(".nav-items a"));
+    function onScroll() {
+      const height = document.documentElement.scrollHeight-innerHeight;
+      progress.firstChild.style.width = (height > 0 ? Math.min(100,100*scrollY/height) : 0)+"%";
+      let active = null;
+      navLinks.forEach(link => {
+        const section = document.querySelector(link.hash);
+        if(section && section.getBoundingClientRect().top <= nav.offsetHeight+100) active=link;
+      });
+      navLinks.forEach(link => {
+        if(link===active) link.setAttribute("aria-current","location");
+        else link.removeAttribute("aria-current");
+      });
+    }
+    let queued=false;
+    window.addEventListener("scroll",()=>{if(!queued){queued=true;requestAnimationFrame(()=>{onScroll();queued=false;});}},{passive:true});
+    window.addEventListener("resize",onScroll);
+    onScroll();
+
+    const dashboard=document.getElementById("temperature-dashboard");
+    if(dashboard) {
+      const rows=Array.from(dashboard.querySelectorAll("#dashboard-data tbody tr")).map(tr=>Array.from(tr.cells).map(td=>td.textContent.trim()));
+      const panel=dashboard.querySelector(".dashboard-interactive");
+      const fallback=dashboard.querySelector(".dashboard-fallback");
+      if(rows.length===18 && panel && fallback) {
+        const temperatures=[...new Set(rows.map(r=>r[0]))];
+        const group=document.createElement("fieldset");
+        group.className="temperature-choice";
+        const legend=document.createElement("legend");
+        legend.textContent="Recorded temperature";
+        group.append(legend);
+        temperatures.forEach((t,i)=>{
+          const label=document.createElement("label"), input=document.createElement("input"), span=document.createElement("span");
+          input.type="radio";input.name="dashboard-temperature";input.value=t;input.checked=i===0;
+          span.textContent=t+"°C";label.append(input,span);group.append(label);
+        });
+        const summary=document.createElement("p");
+        summary.className="dash-summary";summary.setAttribute("role","status");
+        const cards=document.createElement("div");cards.className="trait-grid";
+        function render(t) {
+          const data=rows.filter(r=>r[0]===t);
+          summary.textContent=t+"°C · "+data[0][3]+" records · "+data.filter(r=>Number(r[2])>0).length+" of 6 traits recorded";
+          cards.replaceChildren();
+          data.forEach(r=>{
+            const n=Number(r[2]), total=Number(r[3]), pct=total>0?100*n/total:0;
+            const article=document.createElement("article");article.className="trait-card";
+            const name=document.createElement("h4");name.textContent=r[1];
+            const value=document.createElement("strong");value.textContent=n===0?"Not recorded":r[4];
+            const unit=document.createElement("span");unit.className="trait-unit";unit.textContent=n===0?"No available mean":"Observed mean · "+r[5];
+            const count=document.createElement("p");count.className="trait-count";count.textContent=n+" / "+total+" available · "+pct.toFixed(1)+"%";
+            const bar=document.createElement("div");bar.className="coverage-track";bar.setAttribute("aria-hidden","true");
+            const fill=document.createElement("span");fill.style.width=pct+"%";bar.append(fill);
+            article.append(name,value,unit,bar,count);cards.append(article);
+          });
+        }
+        group.addEventListener("change",e=>{if(e.target.name==="dashboard-temperature")render(e.target.value);});
+        const details=document.createElement("details");details.className="source-table";
+        const sum=document.createElement("summary");sum.textContent="View all underlying summary values";
+        details.append(sum,fallback);
+        panel.append(group,summary,cards,details);
+        panel.hidden=false;
+        render(temperatures[0]);
+      }
+    }
+  }
+  if (document.readyState==="loading") document.addEventListener("DOMContentLoaded",init);
+  else init();
+})();
+</script>
