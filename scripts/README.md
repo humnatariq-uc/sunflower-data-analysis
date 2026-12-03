@@ -1,0 +1,13 @@
+# Analysis scripts
+
+Run from the project root in RStudio.
+
+| Order | Script | Purpose |
+|---:|---|---|
+| 1 | [07_prepare_validate.R](07_prepare_validate.R) | Import, validate and reshape the workbook |
+| 2 | [03_shoot_length_visualization.R](03_shoot_length_visualization.R) | Initial shoot length visualization |
+| 3 | [04_descriptive_statistics.R](04_descriptive_statistics.R) | Initial descriptive statistics |
+| 4 | [05_root_length_visualization.R](05_root_length_visualization.R) | Initial root length visualization |
+| 5 | [06_additional_eda_figures.R](06_additional_eda_figures.R) | Initial supplementary figures and summaries |
+
+The original script numbers are retained for compatibility with the existing project. Data validation precedes the exploratory analyses. Reusable data preparation functions are in [R/data_helpers.R](../R/data_helpers.R).

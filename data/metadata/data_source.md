@@ -1,23 +1,34 @@
 # Dataset documentation
 
-## Source
-- Sole analysis dataset: [sunflower_raw_data.xlsx](../raw/sunflower_raw_data.xlsx), sheet `data`.
-- The workbook was obtained through a research officer associated with M.Phil. research at Ayub Agricultural Research Institute (AARI), Pakistan. Source attribution and permission to publish require confirmation.
-- Workbook design represented in the file: 14 anonymous genotypes × 3 nominal temperatures (25, 40, 45 °C) × 4 replication identifiers = 168 records.
-- Original workbook is immutable for the analytical workflow. Missing values remain missing. The source already contains both raw and standardized mortality fields.
+## Source and permissions
 
-## Confirm before interpreting results
-| Question | Status |
+The [original workbook](../raw/sunflower_raw_data.xlsx), sheet `data`, was provided by Rizwana Qamar, Scientific Officer at the Oilseeds Research Institute, Ayub Agricultural Research Institute (AARI), Faisalabad, Pakistan. The project author confirmed permission to use and publicly share the workbook for this course project.
+
+The workbook is the sole dataset used in the analysis. The original file is preserved unchanged.
+
+## Study context
+
+The workbook contains 14 anonymized sunflower genotypes (G01–G14), three recorded temperature conditions (25, 40 and 45 °C) and four replication identifiers per genotype and temperature (168 records). The project author reports that observations were collected under natural field conditions, with temperatures recorded rather than experimentally imposed. The field protocol, exact locations, dates and exposure durations are not supplied with the workbook. Temperature associations are therefore interpreted descriptively, not causally.
+
+## Related publication
+
+Qamar, R., et al. (2023). Evaluation and selection sunflower hybrids for seed yield under different environmental conditions of Punjab. *Journal of Global Innovations in Agricultural Sciences*, 11(4), 665–670. https://doi.org/10.22194/JGIAS/23.1087
+
+This publication is acknowledged as related work by the data provider. Its ten hybrids, six locations and three replications describe a separate yield trial; its experimental design and hybrid identities cannot be assigned to the present workbook.
+
+## Metadata limitations
+
+| Item | Status |
 |---|---|
-| Source contact, study year, permission to publish workbook | Pending |
-| Experimental unit (tray, dish, seedling group, chamber, etc.) | Pending |
-| Number of seeds initially sown and eligible denominator per record | Pending |
-| Meaning, units and timing of germination_1 and germination_2 | Pending |
-| Timing of growth, leaf temperature and mortality measurements | Pending |
-| Whether growth values are individual or averaged measurements | Pending |
-| Whether "all dead/ not germinate" indicates death or failure to germinate | Pending |
-| Whether replications are independent and how chambers/batches were assigned | Pending |
-| Actual genotype names and pedigree | Pending |
-| Reasons for measurements absent by treatment | Pending |
+| Data provider and permission | Confirmed by project author |
+| Field conditions and recorded temperatures | Reported by project author; original protocol unavailable |
+| Study year, record-level location and exposure duration | Not documented |
+| Physical experimental unit and replication independence | Not documented |
+| Initial seed count and mortality denominator | Ten suggested by coding, not confirmed |
+| Germination variable definitions and timing | Not documented |
+| Growth aggregation and measurement timing | Not documented |
+| Mortality versus failure to germinate | Ambiguous in two records |
+| Genotype names and pedigree | Unavailable; anonymized identifiers retained |
+| Reasons for missing measurements | Not fully established |
 
-The observed 0–10 coding range is not evidence of a verified denominator of ten. Avoid percentages and survival estimates until the protocol confirms this. The workbook contains mortality count 10 alongside growth in some 40 °C records and identical mortality profiles for replications 1 and 2 at 45 °C. Preserve these observations and investigate rather than silently correcting them.
+No missing observations are imputed. The 0–10 mortality coding is not a verified denominator; report recorded counts rather than mortality percentages. Three records contain growth measurements with mortality count 10. Replications 1 and 2 at 45 °C have identical mortality profiles. These observations are retained and flagged in the validation outputs.
