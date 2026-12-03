@@ -28,7 +28,7 @@ format:
     geometry:
       - margin=25.4mm
       - footskip=12mm
-    fig-pos: 'htbp'
+    fig-pos: H
     keep-tex: true
     fontsize: 11pt
     toc: true
@@ -160,11 +160,6 @@ Reproducible exploratory data analysis offers a practical framework for addressi
 
 **Exploratory hypothesis:** Sunflower genotypes exhibit contrasting responses to elevated temperatures, with greater recorded mortality and differences in observed seedling growth under extreme heat conditions. This expectation is exploratory because the dataset was examined before the hypothesis was finalized.
 
-
-```{=latex}
-\Needspace{10\baselineskip}
-```
-
 ## Objectives
 
 The general objective is to characterize sunflower genotypic responses to temperature stress using reproducible exploratory data analysis and visualization in R.
@@ -186,10 +181,6 @@ A related publication by the data provider reports a separate sunflower yield tr
 ## Data preparation and validation
 
 The raw workbook was preserved without modification. A scripted validation procedure checked the record count, genotype and temperature identifiers, replication grid, uniqueness of experimental keys, numerical ranges and metadata coverage. The data were organized into a wide table of 168 rows and a long table of 1,008 record–trait rows. Missing measurements were retained as missing, rather than replaced with zero.
-
-```{=latex}
-\Needspace{8\baselineskip}
-```
 
 ```{r}
 #| label: tbl-validation
@@ -216,6 +207,11 @@ Sensitivity analyses compared record-weighted means, equally weighted means amon
 
 The analysis used R, with data manipulation and visualization implemented using readxl, dplyr, tidyr, ggplot2, patchwork, ggrepel and scales. Figures were saved as 600 DPI PNG and vector PDF files. The package environment was recorded with renv. Selected R code excerpts and links to the complete analytical scripts are provided in Appendix A.
 
+
+```{=latex}
+\clearpage
+```
+
 # Results
 
 ## Measurement availability
@@ -224,7 +220,7 @@ Measurement availability differed markedly among temperatures and traits (@fig-a
 
 ```{r}
 #| label: fig-availability
-#| fig-pos: 'htbp'
+#| fig-pos: H
 #| out-width: '90%'
 #| fig-cap: "Availability of measurements by recorded temperature and trait. Values represent the percentage and number of available records out of 56 per temperature."
 #| fig-alt: "Heatmap showing declining availability of shoot and root lengths at high temperature, and traits recorded only at specific temperatures."
@@ -234,10 +230,6 @@ knitr::include_graphics(figure_path("01_measurement_availability"), auto_pdf = F
 ## Observed growth and recorded mortality
 
 Mean observed shoot length increased across the three temperatures, whereas root length declined at 40°C before increasing among available records at 45°C (@tbl-growth; @fig-growth). These are summaries of observed measurements, not estimates of the growth response of all records.
-
-```{=latex}
-\Needspace{11\baselineskip}
-```
 
 ```{r}
 #| label: tbl-growth
@@ -259,10 +251,15 @@ summary_data |>
 *Note:* Values are mean ± standard deviation (SD); n = number of available records. Each temperature contains 56 records in total.
 :::
 
+
+```{=latex}
+\clearpage
+```
+
 ```{r}
 #| label: fig-growth
-#| fig-pos: 'htbp'
-#| out-width: '90%'
+#| fig-pos: H
+#| out-width: '85%'
 #| fig-cap: "Distributions of observed shoot and root lengths across recorded temperature conditions. Points represent available records; sample sizes differ among temperatures."
 #| fig-alt: "Boxplots and points for shoot and root length, with far fewer observations at 45 degrees Celsius."
 knitr::include_graphics(figure_path("02_growth_distributions"), auto_pdf = FALSE)
@@ -272,11 +269,16 @@ Mean recorded mortality count increased from 3.02 at 40°C to 7.89 at 45°C, wit
 
 ```{r}
 #| label: fig-mortality
-#| fig-pos: 'htbp'
-#| out-width: '90%'
+#| fig-pos: H
+#| out-width: '85%'
 #| fig-cap: "Recorded mortality count distributions and replication-level summaries at 40 and 45°C. Counts are not percentages because the mortality denominator is unverified."
 #| fig-alt: "Mortality distribution and replication summaries showing higher recorded counts at 45 degrees Celsius."
 knitr::include_graphics(figure_path("03_mortality_replication"), auto_pdf = FALSE)
+```
+
+
+```{=latex}
+\clearpage
 ```
 
 ## Genotype-specific growth patterns
@@ -285,16 +287,21 @@ Genotype-level mean growth measurements varied across temperatures (@fig-genotyp
 
 ```{r}
 #| label: fig-genotype
-#| fig-pos: 'htbp'
+#| fig-pos: H
 #| out-width: '95%'
 #| fig-cap: "Mean observed shoot and root length by genotype and recorded temperature. Grey cells indicate unavailable measurements."
 #| fig-alt: "Two heatmaps of mean genotype-level shoot and root lengths, with missing cells at 45 degrees Celsius."
 knitr::include_graphics(figure_path("04_genotype_growth"), auto_pdf = FALSE)
 ```
 
+
+```{=latex}
+\clearpage
+```
+
 ```{r}
 #| label: fig-relative
-#| fig-pos: 'htbp'
+#| fig-pos: H
 #| out-width: '90%'
 #| fig-cap: "Relative differences in genotype-specific mean shoot and root lengths compared with the observed 25°C reference. Missing comparisons are not estimated."
 #| fig-alt: "Lollipop plots showing contrasting relative growth differences and missing high-temperature comparisons among genotypes."
@@ -307,17 +314,23 @@ At 45°C, all 41 records with missing shoot and root measurements had recorded m
 
 The integrated profiles reveal different combinations of recorded mortality and observed growth (@fig-integrated; @tbl-profiles). G13 had the lowest mean recorded mortality count (4.00) and three available paired growth records. G03 had the largest observed mean shoot length (5.90 cm), and G02 had the largest observed mean root length (6.18 cm), each based on two paired records. These are contrasting response profiles rather than a definitive ranking of heat tolerance.
 
+
+```{=latex}
+\clearpage
+```
+
 ```{r}
 #| label: fig-integrated
-#| fig-pos: 'htbp'
+#| fig-pos: H
 #| out-width: '95%'
 #| fig-cap: "Integrated genotype profiles at 45°C: mean observed shoot length and root length in relation to mean recorded mortality, with the number of available growth records for all genotypes."
 #| fig-alt: "Scatterplots and a bar chart showing different growth and mortality profiles and seven genotypes without paired growth observations."
 knitr::include_graphics(figure_path("06_growth_mortality_relationships"), auto_pdf = FALSE)
 ```
 
+
 ```{=latex}
-\Needspace{23\baselineskip}
+\clearpage
 ```
 
 ```{r}
@@ -337,10 +350,6 @@ profiles |>
 
 Restricting the analysis to the seven genotypes represented at every temperature did not remove the increase in observed mean shoot length (@tbl-sensitivity). However, those genotypes still contributed only 15 growth records at 45°C rather than 28. The sensitivity analysis therefore addresses differences in genotype composition but cannot remove selection among records within genotypes.
 
-```{=latex}
-\Needspace{17\baselineskip}
-```
-
 ```{r}
 #| label: tbl-sensitivity
 #| tbl-cap: "Sensitivity of observed growth means to weighting and genotype inclusion. Counts of available records vary by method and temperature."
@@ -359,13 +368,18 @@ sensitivity |>
 *Note:* The available-genotype and common-genotype methods assign equal weight to genotype means; the available-records method assigns equal weight to records. Common genotypes are represented at all three temperatures.
 :::
 
+
+```{=latex}
+\clearpage
+```
+
 ## Germination, leaf temperature and trait associations
 
 The two paired germination measurements were positively associated at 25°C. The mean of Germination 2 (8.59) exceeded that of Germination 1 (5.05), but the timing of these measurements is unknown. Mean recorded leaf temperature was 34.54°C at 40°C and 32.16°C at 45°C, based on 37 and 13 observations, respectively (@fig-germination-leaf). This does not demonstrate improved cooling under hotter conditions.
 
 ```{r}
 #| label: fig-germination-leaf
-#| fig-pos: 'htbp'
+#| fig-pos: H
 #| out-width: '90%'
 #| fig-cap: "Paired germination counts at 25°C and distributions of recorded leaf temperature at 40 and 45°C. Bubble area represents the frequency of identical germination pairs."
 #| fig-alt: "Bubble plot of paired germination counts and boxplots of recorded leaf temperatures with individual points."
@@ -374,9 +388,14 @@ knitr::include_graphics(figure_path("07_germination_leaf_temperature"), auto_pdf
 
 The within-temperature Spearman correlation between shoot and root lengths increased from 0.50 (n = 56) at 25°C to 0.73 (n = 51) at 40°C and 0.85 (n = 15) at 45°C (@fig-correlations). These associations are descriptive and are not directly comparable without considering measurement selection and differing sample sizes.
 
+
+```{=latex}
+\clearpage
+```
+
 ```{r}
 #| label: fig-correlations
-#| fig-pos: 'htbp'
+#| fig-pos: H
 #| out-width: '95%'
 #| fig-cap: "Pairwise Spearman rank correlations by recorded temperature, with paired sample sizes. Grey cells denote unavailable correlations; trait pairs never jointly observed are omitted."
 #| fig-alt: "Red-blue correlation heatmap showing positive shoot-root correlations and grey cells for unavailable comparisons."
@@ -384,9 +403,8 @@ knitr::include_graphics(figure_path("08_trait_correlations"), auto_pdf = FALSE)
 ```
 
 
-
 ```{=latex}
-\FloatBarrier
+\clearpage
 ```
 
 # Discussion
@@ -595,7 +613,7 @@ p <- ggplot(plot_data, aes(temperature, trait_label, fill = pct_available)) +
 
 
 ```{=latex}
-\Needspace{27\baselineskip}
+\clearpage
 ```
 
 ## Complete script index {.unnumbered}
