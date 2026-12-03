@@ -11,8 +11,7 @@
     scene.className = "field-scene";
     scene.setAttribute("aria-hidden", "true");
     const petals = Array.from({length: 16}, (_,i) =>
-      '<ellipse cx="0" cy="-19" rx="5.2" ry="13" fill="' +
-      (i%2 ? '#efb63b' : '#ffd66b') + '" transform="rotate(' + (i*22.5) + ')"/>').join("");
+      '<path d="M0 -10 C-10 -19 -8 -30 0 -36 C8 -29 10 -19 0 -10Z" fill="url(#petal-tone)" stroke="#b98326" stroke-width=".35" transform="rotate(' + (i*22.5) + ')"/>').join("");
     const seeds = Array.from({length: 26}, (_,i) => {
       const angle = i*2.39996, r = Math.sqrt(i/26)*10;
       return '<circle cx="' + (Math.cos(angle)*r).toFixed(2) + '" cy="' + (Math.sin(angle)*r).toFixed(2) + '" r="1.1" fill="#b47d3f" opacity=".75"/>';
@@ -20,16 +19,16 @@
     const flowers = [];
     for (let row=0;row<3;row++) {
       for (let i=0;i<11;i++) {
-        const x = 18+i*42+(row%2)*15, y = 170+row*34+(i%3)*5;
-        const scale = .47+row*.28+(i%4)*.04;
+        const x = 8+i*46+(row%2)*19+Math.sin(i*4.7+row)*7, y = 168+row*36+(i%3)*7;
+        const scale = .34+row*.32+(i%4)*.065;
         flowers.push('<g transform="translate('+x+' '+y+') scale('+scale+')"><g class="sway" style="animation-delay:'+(-i*.46-row*.83)+'s;animation-duration:'+(4.7+(i%5)*.4)+'s"><use href="#sunflower-plant"/></g></g>');
       }
     }
     scene.innerHTML = '<svg viewBox="0 0 460 270" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs>'+
-      '<linearGradient id="field-sky" x2="0" y2="1"><stop stop-color="#254e40"/><stop offset="1" stop-color="#91a66f"/></linearGradient>'+
+      '<linearGradient id="field-sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3a665a"/><stop offset=".6" stop-color="#b4c5a0"/><stop offset="1" stop-color="#e7ca84"/></linearGradient><linearGradient id="petal-tone" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#b97c21"/><stop offset=".45" stop-color="#eab342"/><stop offset="1" stop-color="#fff0a0"/></linearGradient><radialGradient id="disk-tone"><stop stop-color="#3e2b1d"/><stop offset=".8" stop-color="#70502d"/><stop offset="1" stop-color="#9d6d32"/></radialGradient>'+
       '<radialGradient id="sun-halo"><stop stop-color="#ffecad" stop-opacity=".72"/><stop offset="1" stop-color="#ffdf8b" stop-opacity="0"/></radialGradient>'+
-      '<g id="sunflower-plant"><path d="M0 0 Q-5 -35 0 -82" stroke="#40623a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-2 -28 Q-36 -49 -37 -31 Q-22 -16 -2 -28 M-1 -49 Q31 -68 33 -51 Q18 -36 -1 -49" fill="#63924d"/><path d="M-2 -28 L-29 -34 M-1 -49 L27 -54" stroke="#91b06a" stroke-width="1" fill="none"/><g transform="translate(0 -84)">'+petals+'<circle r="13.4" fill="#624126"/>'+seeds+'</g></g></defs>'+
-      '<rect width="460" height="270" fill="url(#field-sky)"/><g class="sun-motion"><circle cx="328" cy="70" r="75" fill="url(#sun-halo)"/><circle cx="328" cy="70" r="30" fill="#ffe6a1"/></g>'+
+      '<g id="sunflower-plant"><path d="M0 0 Q-5 -35 0 -82" stroke="#40623a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-2 -28 Q-36 -49 -37 -31 Q-22 -16 -2 -28 M-1 -49 Q31 -68 33 -51 Q18 -36 -1 -49" fill="#63924d"/><path d="M-2 -28 L-29 -34 M-1 -49 L27 -54" stroke="#91b06a" stroke-width="1" fill="none"/><g transform="translate(0 -84)">'+petals+'<circle r="13.4" fill="url(#disk-tone)"/>'+seeds+'</g></g></defs>'+
+      '<rect width="460" height="270" fill="url(#field-sky)"/><g class="drifting-clouds" opacity=".22" fill="#fff8d8"><path d="M20 49 Q52 28 75 45 Q100 24 130 49 Q157 44 179 58 H14Z"/><path d="M265 25 Q292 7 322 26 Q354 10 387 29 H251Z"/></g><g class="sun-motion"><circle cx="328" cy="70" r="75" fill="url(#sun-halo)"/><circle cx="328" cy="70" r="30" fill="#ffe6a1"/></g>'+
       '<path d="M0 156 Q83 101 184 141 T350 124 T460 139 V270 H0Z" fill="#648458"/><path d="M0 189 Q130 132 250 176 T460 158 V270 H0Z" fill="#476e42"/><path d="M0 230 Q122 184 255 217 T460 195 V270 H0Z" fill="#365b3c"/>'+flowers.join("")+
       '<path d="M0 258 Q120 241 255 260 T460 248 V270 H0Z" fill="#294d36" opacity=".9"/></svg>';
     header.append(scene);
@@ -51,16 +50,18 @@
     const nav = document.createElement("nav");
     nav.className = "research-nav";
     nav.setAttribute("aria-label","Research navigation");
-    nav.innerHTML = '<a class="site-brand" href="#title-block-header"><span class="brand-sun" aria-hidden="true">✳</span> Sunflower study</a><div class="nav-items"><a href="#the-study">Study</a><a href="#explore-the-data">Dashboard</a><a href="#three-key-findings">Findings</a><a href="#reproduce-the-analysis">Methods</a><a href="#research-resources">Resources</a></div>';
+    nav.innerHTML = '<a class="site-brand" href="#title-block-header"><span class="brand-sun" aria-hidden="true">✳</span> Sunflower study</a><div class="nav-items"><a href="#the-study">Study</a><a href="#explore-the-data">Dashboard</a><a href="#three-key-findings">Findings</a><a href="#reproduce-the-analysis">Methods</a><a href="#figure-library">Figures</a><a href="#research-resources">Resources</a></div>';
     const progress = document.createElement("div");
     progress.className="reading-progress";
     progress.setAttribute("aria-hidden","true");
     progress.innerHTML="<span></span>";
     nav.append(progress);
     document.body.prepend(nav);
+    const back = document.createElement("a"); back.className="back-top"; back.href="#title-block-header"; back.textContent="↑"; back.setAttribute("aria-label","Back to top"); back.hidden=true; document.body.append(back);
     const navLinks = Array.from(nav.querySelectorAll(".nav-items a"));
     function onScroll() {
       const height = document.documentElement.scrollHeight-innerHeight;
+      back.hidden=scrollY<650;
       progress.firstChild.style.width = (height > 0 ? Math.min(100,100*scrollY/height) : 0)+"%";
       let active = null;
       navLinks.forEach(link => {
@@ -125,5 +126,96 @@
   }
   if (document.readyState==="loading") document.addEventListener("DOMContentLoaded",init);
   else init();
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  function start(){
+    const target=document.getElementById("comparison-dashboard");
+    if(target){
+      const all=Array.from(document.querySelectorAll("#dashboard-data tbody tr")).map(tr=>["All genotypes",...Array.from(tr.cells,td=>td.textContent.trim())]);
+      const individual=Array.from(target.querySelectorAll("#genotype-data tbody tr")).map(tr=>Array.from(tr.cells,td=>td.textContent.trim()));
+      const rows=all.concat(individual);
+      const panel=target.querySelector(".comparison-ui");
+      if(panel && all.length===18 && individual.length===252){
+        function node(tag,cls,txt){const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el;}
+        function selector(label,values){
+          const wrap=node("label","comparison-control",label);
+          const select=node("select");
+          values.forEach(v=>{const opt=node("option",null,v);opt.value=v;select.append(opt);});
+          wrap.append(select);return [wrap,select];
+        }
+        const filters=node("div","comparison-filters");
+        const [ga,g]=selector("Genotype",["All genotypes",...new Set(individual.map(r=>r[0]))]);
+        const [ta,t]=selector("Trait",[...new Set(all.map(r=>r[2]))]);
+        const [ma,m]=selector("Display",["Observed mean","Measurement availability (%)"]);
+        filters.append(ga,ta,ma);
+        const title=node("h4","comparison-title");
+        const chart=node("div","comparison-chart");
+        const note=node("p","comparison-note");
+        note.setAttribute("role","status");
+        const download=node("button","download-selection","Download selected summaries (CSV)");
+        download.type="button";
+        let selected=[];
+        function render(){
+          selected=rows.filter(r=>r[0]===g.value&&r[2]===t.value).sort((a,b)=>Number(a[1])-Number(b[1]));
+          const pct=m.value!=="Observed mean";
+          const values=selected.map(r=>pct?100*Number(r[3])/Number(r[4]):Number(r[3])>0?Number(r[5]):null);
+          // Fixed scale across genotype selections for the same trait.
+          const domain=rows.filter(r=>r[2]===t.value&&Number(r[3])>0).map(r=>Number(r[5]));
+          const maximum=pct?100:Math.max(1,...domain);
+          title.textContent=t.value+" · "+g.value;
+          chart.replaceChildren();
+          selected.forEach((r,i)=>{
+            const v=values[i];
+            const row=node("div","compare-row");
+            const name=node("strong","compare-temp",r[1]+"°C");
+            const track=node("div","compare-track");
+            if(v!==null){const fill=node("span","compare-fill temp-"+r[1]);fill.style.width=Math.max(0,100*v/maximum)+"%";track.append(fill);}
+            else track.classList.add("not-recorded");
+            const value=node("strong","compare-value",v===null?"Not recorded":v.toFixed(pct?1:2)+(pct?"%":""));
+            const n=node("span","compare-n",r[3]+"/"+r[4]+" available");
+            row.append(name,track,value,n);chart.append(row);
+          });
+          note.textContent=pct?"Availability (%) · 0–100 scale.":"Observed mean ("+selected[0][6]+") · common zero-based scale across genotypes for this trait. Means exclude missing observations.";
+        }
+        [g,t,m].forEach(s=>s.addEventListener("change",render));
+        download.addEventListener("click",()=>{
+          const quote=s=>'"'+String(s).replace(/"/g,'""')+'"';
+          const header=["genotype","temperature_c","trait","n_available","n_total","mean_display_2dp","unit"];
+          const csv=[header,...selected.map(r=>r.map((v,i)=>i===5&&v==="Not recorded"?"":v))].map(r=>r.map(quote).join(",")).join("\r\n");
+          const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+          const link=node("a");link.href=url;link.download="sunflower_selected_summaries.csv";document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+        });
+        panel.append(filters,title,chart,note,download);panel.hidden=false;render();
+      }
+    }
+    // Native dialog: keyboard, Escape and explicit close control.
+    const dialog=document.createElement("dialog");
+    if(typeof dialog.showModal==="function"){
+      dialog.className="figure-viewer";
+      const close=document.createElement("button");close.type="button";close.textContent="Close ×";close.className="figure-close";
+      const big=document.createElement("img");big.alt="";
+      dialog.append(close,big);document.body.append(dialog);
+      let opener=null;
+      close.addEventListener("click",()=>dialog.close());
+      dialog.addEventListener("close",()=>{if(opener)opener.focus();});
+      dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
+      document.querySelectorAll("main .cell-output-display img").forEach((img,i)=>{
+        img.loading="lazy";img.decoding="async";
+        const btn=document.createElement("button");btn.type="button";btn.className="figure-enlarge";btn.textContent="Enlarge figure ↗";btn.setAttribute("aria-label","Enlarge "+(img.alt||"research figure "+(i+1)));
+        img.parentElement.insertAdjacentElement("afterend",btn);
+        btn.addEventListener("click",()=>{opener=btn;big.src=img.currentSrc||img.src;big.alt=img.alt;dialog.showModal();close.focus();});
+      });
+    }
+    // Content remains visible if animation is unsupported or disabled.
+    if("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches){
+      const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("arrived");observer.unobserve(e.target);}}),{threshold:.12});
+      document.querySelectorAll(".finding-section,.data-dashboard,.workflow-grid,.figure-library").forEach(el=>observer.observe(el));
+    }
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 })();
 </script>

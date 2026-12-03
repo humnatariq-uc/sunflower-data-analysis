@@ -163,6 +163,35 @@ cat('</tbody></table></div></div>')
 
 *Availability describes the proportion of records containing a measurement, not survival or germination percentage. Means describe available observations only.*
 
+### Compare temperatures and genotypes {#genotype-comparison}
+
+Explore all six traits for the full dataset or a selected genotype. Each genotype has four records at each temperature. Sample sizes and missing observations are shown explicitly.
+
+```{r}
+#| label: genotype-comparison-source
+#| results: asis
+#| echo: false
+cat('<div id="comparison-dashboard" class="data-dashboard"><div class="comparison-ui" hidden></div>')
+cat('<details class="source-table"><summary>View genotype-level source summaries</summary><div class="dashboard-fallback"><table id="genotype-data"><caption>Available observations and means by genotype, temperature and trait</caption>')
+cat('<thead><tr><th scope="col">Genotype</th><th scope="col">Temperature (°C)</th><th scope="col">Trait</th><th scope="col">Available</th><th scope="col">Total</th><th scope="col">Mean</th><th scope="col">Unit</th></tr></thead><tbody>')
+for (g in sort(unique(dat$genotype_id))) {
+  for (t in c(25, 40, 45)) {
+    subset <- dat[dat$genotype_id == g & dat$temperature_c == t, ]
+    stopifnot(nrow(subset) == 4)
+    for (v in names(labels)) {
+      x <- subset[[v]]
+      n <- sum(!is.na(x))
+      avg <- if (n == 0) "Not recorded" else sprintf("%.2f", mean(x, na.rm = TRUE))
+      cat(sprintf('<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>',
+          g, t, labels[v], n, nrow(subset), avg, units[v]))
+    }
+  }
+}
+cat('</tbody></table></div></details></div>')
+```
+
+*These descriptive comparisons do not establish a causal temperature response or rank genotype tolerance. The four replication identifiers are not confirmed to be independent experimental units.*
+
 ## Three key findings
 
 ### 1. Recorded mortality was higher at 45°C {#mortality .finding-section}
@@ -276,6 +305,60 @@ source("run_analysis.R")
 
 The locked environment and GitHub Actions support independent verification. The code for this page reads the generated summaries and approved figures, rather than recalculating the analysis during rendering.
 
+## Figure library {#figure-library}
+
+All eight approved scientific figures are available in publication-quality PNG (600 DPI) and vector PDF formats, with the R source used to produce each figure.
+
+:::: {.figure-library}
+::: {.library-item}
+**01 · Measurement availability**
+
+[PNG](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/figures/publication/01_measurement_availability.png){.library-link} [PDF](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/figures/publication/01_measurement_availability.pdf){.library-link} [R code](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/scripts/10_figure_availability.R){.library-link}
+:::
+
+::: {.library-item}
+**02 · Observed growth distributions**
+
+[PNG](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/figures/publication/02_growth_distributions.png){.library-link} [PDF](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/figures/publication/02_growth_distributions.pdf){.library-link} [R code](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/scripts/11_figure_growth.R){.library-link}
+:::
+
+::: {.library-item}
+**03 · Recorded mortality and replication**
+
+[PNG](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/figures/publication/03_mortality_replication.png){.library-link} [PDF](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/figures/publication/03_mortality_replication.pdf){.library-link} [R code](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/scripts/12_figure_mortality.R){.library-link}
+:::
+
+::: {.library-item}
+**04 · Genotype growth heatmaps**
+
+[PNG](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/figures/publication/04_genotype_growth.png){.library-link} [PDF](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/figures/publication/04_genotype_growth.pdf){.library-link} [R code](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/scripts/13_figure_genotype_growth.R){.library-link}
+:::
+
+::: {.library-item}
+**05 · Relative growth differences**
+
+[PNG](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/figures/publication/05_relative_growth.png){.library-link} [PDF](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/figures/publication/05_relative_growth.pdf){.library-link} [R code](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/scripts/14_figure_relative_growth.R){.library-link}
+:::
+
+::: {.library-item}
+**06 · Integrated genotype profiles**
+
+[PNG](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/figures/publication/06_growth_mortality_relationships.png){.library-link} [PDF](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/figures/publication/06_growth_mortality_relationships.pdf){.library-link} [R code](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/scripts/15_figure_growth_mortality.R){.library-link}
+:::
+
+::: {.library-item}
+**07 · Germination and leaf temperature**
+
+[PNG](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/figures/publication/07_germination_leaf_temperature.png){.library-link} [PDF](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/figures/publication/07_germination_leaf_temperature.pdf){.library-link} [R code](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/scripts/16_figure_germination_leaf.R){.library-link}
+:::
+
+::: {.library-item}
+**08 · Trait associations**
+
+[PNG](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/figures/publication/08_trait_correlations.png){.library-link} [PDF](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/figures/publication/08_trait_correlations.pdf){.library-link} [R code](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/scripts/17_figure_correlations.R){.library-link}
+:::
+::::
+
 ## Research resources
 
 | Resource | Access |
@@ -292,6 +375,8 @@ The locked environment and GitHub Actions support independent verification. The 
 The author thanks Rizwana Qamar, Scientific Officer at the Oilseeds Research Institute, AARI, Faisalabad, Pakistan, for providing the dataset and permission to use it, and acknowledges the guidance received during AGP3141 at Pontificia Universidad Católica de Chile.
 
 A [related sunflower yield study by Qamar et al. (2023)](https://doi.org/10.22194/JGIAS/23.1087) provides research context but describes a separate trial. Its experimental details are not attributed to this dataset. The complete scientific bibliography is available in the full report.
+
+The website design draws on general dashboard and long-scroll patterns from the [Observable Framework examples](https://github.com/observablehq/framework/tree/main/examples) and [Quarto gallery](https://quarto.org/docs/gallery/). The layout, animation and interactive components were developed for this project; the landscape is illustrative, not a photograph of the study site.
 
 AI tools were used to support understanding, code, visualizations and report drafting. The author is responsible for reviewing the analysis and interpretations.
 
