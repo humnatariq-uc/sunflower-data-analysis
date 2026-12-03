@@ -82,6 +82,5 @@ source("scripts/06_additional_eda_figures.R")
 
 The analysis is descriptive. Measurements are unevenly available across treatments, and the experimental unit, mortality denominator and measurement timing require confirmation. No missing measurements are replaced with zero.
 
-## AI use
 
-The use of generative AI in this project is documented in [AI_USE.md](AI_USE.md).
+*AI disclosure: ChatGPT assisted with repository organization, R code development, exploratory analysis planning, visualization design and documentation.*
