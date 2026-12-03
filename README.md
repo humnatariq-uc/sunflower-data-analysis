@@ -1,100 +1,139 @@
-<h1 align="center">Exploring Sunflower Genotypic Responses to Temperature Stress through Reproducible Data Analysis and Visualization in R</h1>
+# Sunflower responses to high temperatures
 
-**Humna Tariq** · Environmental Data Visualization · Pontificia Universidad Católica de Chile
+### Exploring genotypic variation, measurement availability and recorded mortality through reproducible analysis in R
 
-![Experimental design and analysis workflow](figures/00_study_design_workflows.png)
+**Humna Tariq** · Environmental Data Visualization (AGP3141)  
+Pontificia Universidad Católica de Chile
 
-## Introduction
+<p align="center">
+  <a href="https://humnatariq-uc.github.io/sunflower-data-analysis/"><img alt="Open interactive research website" src="https://img.shields.io/badge/EXPLORE_LIVE_WEBSITE-173E30?style=for-the-badge"></a>
+  <a href="reports/final_report.pdf"><img alt="Scientific report PDF" src="https://img.shields.io/badge/SCIENTIFIC_REPORT-PDF-D4A43C?style=for-the-badge"></a>
+  <a href="https://github.com/humnatariq-uc/sunflower-data-analysis/actions/workflows/reproduce.yml"><img alt="Reproduce sunflower analysis workflow" src="https://github.com/humnatariq-uc/sunflower-data-analysis/actions/workflows/reproduce.yml/badge.svg?branch=improvement%2Fdata-validation"></a>
+</p>
 
-Sunflower (*Helianthus annuus* L.) is an important oilseed crop whose establishment and early growth are sensitive to environmental conditions, particularly temperature and water availability. Elevated temperatures can inhibit germination and seedling development, potentially compromising crop establishment ([Gay et al., 1991](https://doi.org/10.1016/0098-8472(91)90070-5); [Haj Sghaier et al., 2023](https://doi.org/10.3390/agriculture13030608)). Seedling responses under elevated temperatures may also vary with seed condition and management practices ([Catiempo et al., 2021](https://doi.org/10.17221/163/2021-PSE)). This project explores variation among 14 sunflower genotypes under three recorded temperature conditions (25, 40 and 45°C) using reproducible data analysis and visualization techniques in R. By examining growth, germination, leaf temperature, recorded mortality and measurement availability, the study aims to characterize contrasting genotypic response patterns and improve the interpretation of temperature-associated stress.
+**[Live research website](https://humnatariq-uc.github.io/sunflower-data-analysis/) · [Scientific report](reports/final_report.pdf) · [Data documentation](data/metadata/data_source.md) · [Reproduce the analysis](#reproduce-the-analysis)**
 
-## Research question
+![Graphical abstract summarizing the sunflower dataset, analytical workflow and three key findings](figures/graphical_abstract.png)
 
-How do sunflower genotypes differ in their growth and recorded mortality across temperature conditions, and how does measurement availability influence the interpretation of these responses?
+## Research at a glance
 
-## Exploratory hypothesis
+How do sunflower (*Helianthus annuus* L.) genotypes differ in their observed responses across recorded temperature conditions, and how does measurement availability influence the interpretation of those responses?
 
-Sunflower genotypes exhibit contrasting responses to elevated temperatures, with greater recorded mortality and differences in seedling growth under extreme heat conditions.
+The project integrates data validation, exploratory analysis, genotype-level comparisons and scientific visualization to investigate this question. The central insight is that observed growth must be interpreted alongside recorded mortality and missing measurements.
 
-This expectation is exploratory because the dataset has already been examined.
+| Genotypes | Records | Recorded temperatures | Replication identifiers per combination |
+|:---:|:---:|:---:|:---:|
+| **14** | **168** | **25, 40 and 45°C** | **4** |
 
-## General objective
+## Three key findings
 
-To characterize sunflower genotypic responses to temperature stress using reproducible exploratory data analysis and visualization in R.
+| Finding | Evidence | Interpretation |
+|---|---|---|
+| **01 · Higher recorded mortality** | Mean count increased from **3.02 at 40°C to 7.89 at 45°C** (56 records each). | More adverse recorded outcomes at 45°C; the mortality denominator is unverified. |
+| **02 · Selective measurement availability** | Shoot and root availability declined from **100% at 25°C to 26.8% at 45°C**. All 41 records missing both growth measurements at 45°C had recorded mortality counts of 9 or 10. | Higher observed mean growth at 45°C does not demonstrate improved growth or heat tolerance. |
+| **03 · Contrasting genotype profiles** | Only **7 of 14 genotypes** had paired growth observations at 45°C. G13 had the lowest mean recorded mortality count (4.00); G03 and G02 had the greatest observed mean shoot and root lengths, respectively. | Contrasting profiles identify candidates for further investigation, not a validated tolerance ranking. |
 
-## Specific objectives
+[Explore the findings and interactive genotype dashboard](https://humnatariq-uc.github.io/sunflower-data-analysis/)
 
-1. To characterize variation in seedling growth, germination, leaf temperature and recorded mortality across available temperature conditions.
-2. To assess measurement availability and its implications for interpreting sunflower responses to elevated temperatures.
-3. To identify contrasting genotypic response profiles by integrating growth and recorded mortality measurements.
+## Research outputs
 
-## Dataset
-
-The analysis uses the [original experimental workbook](data/raw/sunflower_raw_data.xlsx), provided by Rizwana Qamar, Scientific Officer at the Oilseeds Research Institute, Ayub Agricultural Research Institute (AARI), Faisalabad, Pakistan. The data are shared with permission. The project author reports natural field conditions and recorded temperatures; the original measurement protocol is unavailable.
-
-| Experimental characteristic | Description |
+| Resource | Access |
 |---|---|
-| Genotypes | 14 |
-| Recorded temperature conditions | 25, 40 and 45 °C |
-| Replication identifiers per genotype and temperature | 4 |
-| Experimental records | 168 |
-| Recorded traits | Root length, shoot length, germination, leaf temperature and mortality |
+| Interactive website | [Open live website](https://humnatariq-uc.github.io/sunflower-data-analysis/) |
+| Final scientific report | [PDF](reports/final_report.pdf) · [HTML file](reports/final_report.html) · [Quarto source](reports/final_report.qmd) |
+| Scientific figures | [Eight publication-quality figures (600 DPI PNG and vector PDF)](figures/publication/) |
+| Analytical results | [Exploratory summaries](results/eda/) · [Genotype profiles](results/genotypes/) |
+| Data validation | [Validation report](results/validation/validation_report.csv) · [Records requiring review](results/validation/flagged_records.csv) |
+| R analysis | [Master script](run_analysis.R) · [Script guide](scripts/README.md) |
+| Bibliography | [References](reports/references.bib) |
 
-The original workbook is retained without modification. Variable definitions and genotype identifiers are documented in the [data dictionary](data/metadata/data_dictionary.csv) and [genotype dictionary](data/metadata/genotype_dictionary.csv). Further details and outstanding protocol questions are recorded in the [dataset documentation](data/metadata/data_source.md).
+The website includes an animated sunflower landscape, interactive temperature and genotype filters, measurement availability, downloadable summaries and an interactive figure viewer. The landscape is illustrative, not a photograph or simulation of the study site.
 
-## Exploratory results
+## Dataset and objectives
 
-| Temperature (°C) | Shoot length (cm), mean ± SD | n | Root length (cm), mean ± SD | n |
-|---:|---:|---:|---:|---:|
-| 25 | 0.95 ± 0.60 | 56 | 2.32 ± 0.87 | 56 |
-| 40 | 1.69 ± 0.77 | 53 | 2.09 ± 1.02 | 51 |
-| 45 | 2.43 ± 1.54 | 15 | 2.85 ± 1.64 | 15 |
+The [original workbook](data/raw/sunflower_raw_data.xlsx) was provided by Rizwana Qamar, Scientific Officer at the Oilseeds Research Institute, Ayub Agricultural Research Institute (AARI), Faisalabad, Pakistan, with permission to share. The project author reports natural field conditions. The original measurement protocol and independent experimental unit are unconfirmed.
 
-*Means and standard deviations describe available measurements only.*
+The analysis addresses three objectives:
 
-![Availability of observations by temperature and trait](figures/05_data_completeness_temperature.png)
+1. Describe observed variation in shoot and root length, two germination variables, leaf temperature and recorded mortality.
+2. Evaluate measurement availability and its implications for interpretation.
+3. Identify contrasting genotype profiles by integrating observed growth and recorded mortality.
 
-Growth measurements are available for all records at 25 °C but for only 15 of 56 records at 45 °C. Higher observed mean lengths at 45 °C should therefore not be interpreted as evidence of improved growth or heat tolerance. Mortality, replication-level variation and the reasons for missing measurements need to be considered together.
+The original workbook is preserved. Processed datasets use anonymous identifiers G01–G14 and retain missing measurements as missing, not zero. See the [variable dictionary](data/metadata/data_dictionary.csv), [genotype dictionary](data/metadata/genotype_dictionary.csv) and [dataset provenance](data/metadata/data_source.md).
 
-Additional exploratory figures are available in [figures/](figures/) and supporting summaries in [results/](results/). The [initial analysis report](reports/sunflower_temperature_stress_report.qmd) and [genotype-specific modelling exercise](reports/Week9_GroupBy_Nest.qmd) provide further context.
+## Reproduce the analysis
+
+Open the [RStudio project](sunflower-data-analysis.Rproj) from the repository root. The analysis uses **R 4.6.1** and package versions recorded in [renv.lock](renv.lock).
+
+Run in the R console:
+
+```r
+renv::restore()
+source("run_analysis.R")
+```
+
+The master workflow prepares the data, validates the records, generates exploratory and genotype summaries, produces all eight scientific figures, and checks the expected outputs.
+
+| Verification | Recorded result |
+|---|---:|
+| Wide-format records | 168 |
+| Record–trait rows | 1,008 |
+| Validation checks passed | 14 |
+| Failed checks | 0 |
+| Findings requiring review | 3 |
+| Expected workflow outputs verified | 36 |
+
+See the [workflow output inventory](results/workflow/output_inventory.csv), [package versions](results/workflow/package_versions.csv) and [session information](results/workflow/session_info.txt). Independent execution is supported by [GitHub Actions](.github/workflows/reproduce.yml); a [successful verification run](https://github.com/humnatariq-uc/sunflower-data-analysis/actions/runs/47051595195) is available.
+
+### Render the research outputs
+
+With Quarto installed, run from the project root in the terminal:
+
+```bash
+quarto render website/index.qmd --to html
+quarto render reports/final_report.qmd --to html
+```
+
+For PDF rendering, a working LaTeX installation is also required:
+
+```bash
+quarto render reports/final_report.qmd --to pdf
+```
+
+The website reads the generated analytical outputs. Its published HTML is stored in `docs/index.html`. After rendering a revised website, copy the generated `website/index.html` to `docs/index.html` for GitHub Pages.
 
 ## Repository structure
 
-| Directory | Contents |
-|---|---|
-| `data/raw/` | Original Excel workbook |
-| `data/processed/` | Analysis-ready datasets generated by R |
-| `data/metadata/` | Data dictionaries and provenance |
-| `R/` | Reusable functions |
-| [`scripts/`](scripts/README.md) | Data preparation and analysis scripts |
-| `figures/` | Exploratory visualizations |
-| `results/` | Summary tables and validation outputs |
-| `reports/` | Quarto reports and [bibliography](reports/references.bib) |
-| [`coursework/`](coursework/README.md) | Previous course activities and preparation guide |
-
-## Reproducing the analysis
-
-Open `sunflower-data-analysis.Rproj` in RStudio. From the project root, install the required packages and run the data preparation script:
-
-```r
-install.packages(c("readxl", "dplyr", "tidyr", "ggplot2", "scales"))
-source("scripts/07_prepare_validate.R")
+```text
+sunflower-data-analysis/
+├── data/
+│   ├── raw/          Original workbook
+│   ├── processed/    Analysis-ready wide and long datasets
+│   └── metadata/     Dictionaries and provenance
+├── R/                Reusable data functions
+├── scripts/          Validation, analysis and figure scripts
+├── figures/          Graphical abstract and scientific figures
+├── results/          Validation, EDA, genotype and workflow outputs
+├── reports/          Scientific report and bibliography
+├── website/          Quarto source, CSS and interactive components
+├── docs/             Published GitHub Pages HTML
+├── coursework/       Earlier activities and analytical documentation
+├── .github/workflows/ Automated reproducibility checks
+├── renv.lock         Locked package versions
+└── run_analysis.R    Master analytical workflow
 ```
 
-The script checks experimental identifiers, data types and recorded values, joins metadata, and generates wide and long datasets. The completed validation yielded 168 records, 1,008 record–trait rows, 14 passed checks and three review findings, with no failed checks. Validation summaries and observations requiring review are written to `results/validation/`. See the [data preparation guide](coursework/stage_01_data_preparation.md) for details.
+## Interpretation and limitations
 
-To reproduce the existing exploratory figures and tables:
+This is an exploratory analysis of observational records. Temperature associations cannot be separated from potential confounding by field conditions, season, exposure duration or other environmental factors. Unknown measurement timing, an unverified mortality denominator, three review findings and uncertain replication independence limit inference. No missing observation is replaced with zero. The results do not establish causal temperature effects or definitive genotype tolerance.
 
-```r
-source("scripts/03_shoot_length_visualization.R")
-source("scripts/04_descriptive_statistics.R")
-source("scripts/05_root_length_visualization.R")
-source("scripts/06_additional_eda_figures.R")
-```
+## Acknowledgments
 
-## Limitations
+The author thanks Rizwana Qamar for providing the dataset and acknowledges the guidance received during AGP3141 at Pontificia Universidad Católica de Chile. A [related sunflower study by Qamar et al. (2023)](https://doi.org/10.22194/JGIAS/23.1087) provides research context but describes a separate trial; its design is not attributed to these records.
 
-The analysis is descriptive. Measurements are unevenly available across temperature conditions, and the experimental unit, mortality denominator and measurement timing require confirmation. Location, season and other environmental factors may confound temperature associations. No missing measurements are replaced with zero.
+*AI tools were used to support understanding and improve code and visualizations.* AI assistance also supported website development and report drafting. The author is responsible for verifying the analysis, results and interpretation.
 
+---
 
-*AI tools were used to support understanding and improve code and visualizations.*
+**Humna Tariq** · AGP3141 · Environmental Data Visualization  
+[Return to the live research website](https://humnatariq-uc.github.io/sunflower-data-analysis/)
