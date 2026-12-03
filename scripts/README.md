@@ -14,3 +14,14 @@ Run from the project root in RStudio.
 | 7 | [09_genotype_analysis.R](09_genotype_analysis.R) | Integrated genotype profiles and sensitivity analysis |
 
 The original script numbers are retained for compatibility with the existing project. Data validation precedes the exploratory analyses. Reusable data preparation functions are in [R/data_helpers.R](../R/data_helpers.R).
+
+## Publication figures
+
+Run after data preparation and analysis:
+
+| Figure | Script |
+|---|---|
+| 1. Measurement availability | [10_figure_availability.R](10_figure_availability.R) |
+| 2. Growth distributions | [11_figure_growth.R](11_figure_growth.R) |
+
+Figures are exported as 600 DPI PNG and vector PDF files in `figures/publication/`.
