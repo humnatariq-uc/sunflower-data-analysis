@@ -213,7 +213,7 @@ For each temperature and trait, means, standard deviations, medians, quartiles, 
 
 Sensitivity analyses compared record-weighted means, equally weighted means among available genotypes, and equally weighted means for the seven genotypes with growth measurements at all three temperatures. A separate mortality sensitivity analysis excluded the two ambiguous non-germination records. Pairwise Spearman rank correlations were computed within each temperature condition using jointly available measurements, with at least three observations and variation in both traits. No significance tests or causal models were used because the experimental unit, independence and exposure protocol are uncertain.
 
-The analysis used R, with data manipulation and visualization implemented using readxl, dplyr, tidyr, ggplot2, patchwork, ggrepel and scales. Figures were saved as 600 DPI PNG and vector PDF files. The package environment was recorded with renv.
+The analysis used R, with data manipulation and visualization implemented using readxl, dplyr, tidyr, ggplot2, patchwork, ggrepel and scales. Figures were saved as 600 DPI PNG and vector PDF files. The package environment was recorded with renv. Selected R code excerpts and links to the complete analytical scripts are provided in Appendix A.
 
 
 ```{=latex}
@@ -471,3 +471,178 @@ The author thanks Rizwana Qamar, Scientific Officer at the Oilseeds Research Ins
 
 ::: {#refs}
 :::
+
+
+```{=latex}
+\clearpage
+```
+
+# Appendix A. R scripts and analytical workflow {.unnumbered}
+
+The following selected excerpts document the key computational procedures. They are displayed for inspection, not executed during report rendering. Some excerpts rely on objects and helper functions created earlier in the corresponding script. To execute the complete analysis, restore the locked environment and run the master script from the repository root.
+
+```{r}
+#| eval: false
+#| echo: true
+renv::restore()
+source("run_analysis.R")
+```
+
+## Data import and preparation {.unnumbered}
+
+The original script imports mixed-format fields as text and converts numeric variables explicitly. The excerpt assumes that the workbook path and the project helper function have already been defined. [Complete source script](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/scripts/07_prepare_validate.R).
+
+```{r}
+#| eval: false
+#| echo: true
+raw <- read_excel(input, sheet = "data", col_types = "text",
+                  trim_ws = FALSE, .name_repair = "minimal")
+expected_cols <- c("treatment", "temperature_c", "replication", "genotype",
+                   "shoot_length_cm", "root_length_cm", "germination_1",
+                   "germination_2", "leaf_temp_c", "mortality_raw", "mortality_count")
+if (!identical(names(raw), expected_cols)) {
+  stop("Workbook columns differ from the documented schema. Check the source.",
+       call. = FALSE)
+}
+dat <- raw
+numeric_cols <- setdiff(expected_cols, c("treatment", "mortality_raw"))
+for (nm in numeric_cols) dat[[nm]] <- parse_numeric(raw[[nm]], nm)
+```
+
+## Exploratory data analysis {.unnumbered}
+
+The shared summary function computes available and missing counts and descriptive statistics for each group, preserving groups without measurements. The helper returns NA when there are too few values. [Complete source script](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/scripts/08_exploratory_analysis.R).
+
+```{r}
+#| eval: false
+#| echo: true
+safe_stat <- function(x, fun, min_n = 1L) {
+  x <- x[!is.na(x)]
+  if (length(x) < min_n) return(NA_real_)
+  as.numeric(fun(x))
+}
+
+# One common summary function keeps all groups comparable.
+describe_traits <- function(x, ...) {
+  x |>
+    group_by(...) |>
+    summarise(
+      n_total = n(),
+      n_available = sum(!is.na(value)),
+      n_missing = sum(is.na(value)),
+      pct_available = 100 * n_available / n_total,
+      mean = safe_stat(value, mean),
+      sd = safe_stat(value, sd, 2L),
+      median = safe_stat(value, median),
+      q1 = safe_stat(value, function(x) quantile(x, 0.25)),
+      q3 = safe_stat(value, function(x) quantile(x, 0.75)),
+      minimum = safe_stat(value, min),
+      maximum = safe_stat(value, max),
+      .groups = "drop"
+    )
+}
+
+# 1. All six traits by temperature and by genotype.
+# Groups without measurements are retained with NA statistics.
+by_temperature <- describe_traits(long, temperature_c, trait, unit)
+by_genotype <- describe_traits(long, genotype_id, temperature_c, trait, unit)
+```
+
+## Measurement availability and mortality {.unnumbered}
+
+This excerpt examines whether availability of growth and leaf measurements varies with recorded mortality counts. [Complete source script](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/scripts/08_exploratory_analysis.R).
+
+```{r}
+#| eval: false
+#| echo: true
+availability_by_mortality <- dat |>
+  filter(!is.na(mortality_count)) |>
+  pivot_longer(c(shoot_length_cm, root_length_cm, leaf_temp_c),
+               names_to = "trait", values_to = "value") |>
+  group_by(temperature_c, mortality_count, trait) |>
+  summarise(n_records = n(),
+            n_available = sum(!is.na(value)),
+            n_missing = sum(is.na(value)),
+            pct_available = 100 * n_available / n_records,
+            .groups = "drop")
+```
+
+## Genotype profiles and sensitivity analysis {.unnumbered}
+
+Genotype-specific means are calculated only for recorded observations. The second excerpt identifies the common genotypes used in the sensitivity analysis. [Complete source script](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/scripts/09_genotype_analysis.R).
+
+```{r}
+#| eval: false
+#| echo: true
+mean_available <- function(x) {
+  if (all(is.na(x))) NA_real_ else mean(x, na.rm = TRUE)
+}
+
+# 1. Summarize growth and recorded mortality together.
+# Mortality is a recorded count, not a confirmed seed mortality rate.
+profiles <- dat |>
+  group_by(genotype_id, temperature_c) |>
+  summarise(
+    n_records = n(),
+    n_shoot = sum(!is.na(shoot_length_cm)),
+    n_root = sum(!is.na(root_length_cm)),
+    n_paired_growth = sum(complete.cases(shoot_length_cm, root_length_cm)),
+    mean_shoot_cm = mean_available(shoot_length_cm),
+    mean_root_cm = mean_available(root_length_cm),
+    n_mortality = sum(!is.na(mortality_count)),
+    mean_mortality_count = mean_available(mortality_count),
+    n_leaf = sum(!is.na(leaf_temp_c)),
+    mean_leaf_temp_c = mean_available(leaf_temp_c),
+    .groups = "drop"
+  )
+
+common_genotypes <- profiles |>
+  group_by(genotype_id) |>
+  summarise(common = n_distinct(temperature_c) == 3 &&
+              all(n_paired_growth > 0), .groups = "drop") |>
+  filter(common) |>
+  pull(genotype_id)
+```
+
+## Scientific visualization {.unnumbered}
+
+The availability heatmap uses measured availability as the fill variable. This excerpt omits the final theme and export commands, which remain in the complete script. [Complete source script](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/scripts/10_figure_availability.R).
+
+```{r}
+#| eval: false
+#| echo: true
+p <- ggplot(plot_data, aes(temperature, trait_label, fill = pct_available)) +
+  geom_tile(colour = "white", linewidth = 0.6) +
+  geom_text(aes(label = cell_label, colour = label_colour),
+            family = "serif", size = 4.3, lineheight = 0.95) +
+  scale_colour_identity() +
+  scale_fill_viridis_c(
+    limits = c(0, 100), breaks = seq(0, 100, 25),
+    labels = function(x) paste0(x, "%"),
+    name = "Available\nobservations (%)"
+  )
+```
+
+## Complete script index {.unnumbered}
+
+The following files are the authoritative implementation. The eight figure scripts are executed after data preparation and the two analysis stages.
+
+| Source file | Purpose |
+|---|---|
+| [setup.R](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/setup.R) | Install missing direct R dependencies |
+| [run_analysis.R](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/run_analysis.R) | Master workflow and output verification |
+| [data_helpers.R](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/R/data_helpers.R) | Shared data preparation and validation helpers |
+| [07_prepare_validate.R](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/scripts/07_prepare_validate.R) | Import, validate and restructure the workbook |
+| [08_exploratory_analysis.R](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/scripts/08_exploratory_analysis.R) | Exploratory summaries and trait associations |
+| [09_genotype_analysis.R](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/scripts/09_genotype_analysis.R) | Integrated genotype and sensitivity analyses |
+| [10_figure_availability.R](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/scripts/10_figure_availability.R) | Measurement availability |
+| [11_figure_growth.R](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/scripts/11_figure_growth.R) | Growth distributions |
+| [12_figure_mortality.R](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/scripts/12_figure_mortality.R) | Mortality and replication summaries |
+| [13_figure_genotype_growth.R](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/scripts/13_figure_genotype_growth.R) | Genotype growth heatmaps |
+| [14_figure_relative_growth.R](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/scripts/14_figure_relative_growth.R) | Relative growth differences |
+| [15_figure_growth_mortality.R](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/scripts/15_figure_growth_mortality.R) | Integrated growth and mortality profiles |
+| [16_figure_germination_leaf.R](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/scripts/16_figure_germination_leaf.R) | Germination and leaf temperature |
+| [17_figure_correlations.R](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/scripts/17_figure_correlations.R) | Trait correlation heatmap |
+| [reproduce.yml](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/.github/workflows/reproduce.yml) | Independent automated reproducibility test |
+
+The [package lockfile](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/renv.lock) records the software environment; the [reproducibility guide](https://github.com/humnatariq-uc/sunflower-data-analysis/blob/improvement/data-validation/coursework/reproducibility.md) describes restoration and verification.
