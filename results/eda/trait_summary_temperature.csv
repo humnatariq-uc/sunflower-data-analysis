@@ -1,0 +1,19 @@
+"temperature_c","trait","unit","n_total","n_available","n_missing","pct_available","mean","sd","median","q1","q3","minimum","maximum"
+25,"germination_1","recorded count (provisional)",56,56,0,100,5.05357142857143,4.29130047191521,5.5,0,9.25,0,10
+25,"germination_2","recorded count (provisional)",56,56,0,100,8.58928571428571,2.42544680580552,10,8,10,0,10
+25,"leaf_temp_c","degrees Celsius",56,0,56,0,NA,NA,NA,NA,NA,NA,NA
+25,"mortality_count","recorded count",56,0,56,0,NA,NA,NA,NA,NA,NA,NA
+25,"root_length_cm","cm",56,56,0,100,2.31634825510288,0.868187389492642,2.40833333333333,1.705,3.005,0.525,3.83333333333333
+25,"shoot_length_cm","cm",56,56,0,100,0.952665883636657,0.598349726959535,0.83,0.53,1.24444444444444,0.2,3.05555555555556
+40,"germination_1","recorded count (provisional)",56,0,56,0,NA,NA,NA,NA,NA,NA,NA
+40,"germination_2","recorded count (provisional)",56,0,56,0,NA,NA,NA,NA,NA,NA,NA
+40,"leaf_temp_c","degrees Celsius",56,37,19,66.0714285714286,34.5383963963964,2.12349029717795,35.1,32.5,36.3,30.2,37.964
+40,"mortality_count","recorded count",56,56,0,100,3.01785714285714,2.68660699449271,2.5,1,4,0,10
+40,"root_length_cm","cm",56,51,5,91.0714285714286,2.08736946732026,1.0233585758027,2.1,1.31088888888889,2.5,0.46,4.653258
+40,"shoot_length_cm","cm",56,53,3,94.6428571428571,1.69400802647799,0.768785266265513,1.5,1.25,1.9735,0.814285714285714,4.875
+45,"germination_1","recorded count (provisional)",56,0,56,0,NA,NA,NA,NA,NA,NA,NA
+45,"germination_2","recorded count (provisional)",56,0,56,0,NA,NA,NA,NA,NA,NA,NA
+45,"leaf_temp_c","degrees Celsius",56,13,43,23.2142857142857,32.1564102564111,3.89639873176886,32.6,28.1333333333334,33.7,26.3666666666678,38.3666666666667
+45,"mortality_count","recorded count",56,56,0,100,7.89285714285714,3.50935669540507,10,4,10,0,10
+45,"root_length_cm","cm",56,15,41,26.7857142857143,2.84538095238095,1.6397153602333,2.765,1.7475,3.39,0.785714285714286,6.25
+45,"shoot_length_cm","cm",56,15,41,26.7857142857143,2.42790158730161,1.54398327366506,1.84,1.49533333333333,2.845,1.16666666666667,6.1
