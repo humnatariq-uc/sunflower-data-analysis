@@ -9,7 +9,6 @@ Run from the project root in RStudio.
 | 3 | [04_descriptive_statistics.R](04_descriptive_statistics.R) | Initial descriptive statistics |
 | 4 | [05_root_length_visualization.R](05_root_length_visualization.R) | Initial root length visualization |
 | 5 | [06_additional_eda_figures.R](06_additional_eda_figures.R) | Initial supplementary figures and summaries |
-
 | 6 | [08_exploratory_analysis.R](08_exploratory_analysis.R) | Comprehensive summaries from validated datasets |
 | 7 | [09_genotype_analysis.R](09_genotype_analysis.R) | Integrated genotype profiles and sensitivity analysis |
 
@@ -25,5 +24,6 @@ Run after data preparation and analysis:
 | 2. Growth distributions | [11_figure_growth.R](11_figure_growth.R) |
 | 3. Mortality and replication variability | [12_figure_mortality.R](12_figure_mortality.R) |
 | 4. Genotype growth heatmaps | [13_figure_genotype_growth.R](13_figure_genotype_growth.R) |
+| 5. Relative growth differences | [14_figure_relative_growth.R](14_figure_relative_growth.R) |
 
 Figures are exported as 600 DPI PNG and vector PDF files in `figures/publication/`.
