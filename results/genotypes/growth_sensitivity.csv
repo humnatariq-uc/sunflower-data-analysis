@@ -1,0 +1,10 @@
+"method","temperature_c","n_genotypes_shoot","n_genotypes_root","n_shoot","n_root","mean_shoot_cm","mean_root_cm"
+"All available records",25,14,14,56,56,0.952665883636657,2.31634825510288
+"All available records",40,14,14,53,51,1.69400802647799,2.08736946732026
+"All available records",45,7,7,15,15,2.42790158730161,2.84538095238095
+"All available genotypes, equal weights",25,14,14,56,56,0.952665883636657,2.31634825510288
+"All available genotypes, equal weights",40,14,14,53,51,1.68326383231576,2.07103376129063
+"All available genotypes, equal weights",45,7,7,15,15,2.51617573696147,2.97515306122449
+"Common genotypes, equal weights",25,7,7,28,28,1.19467856432428,2.46635953503571
+"Common genotypes, equal weights",40,7,7,28,28,1.73720265896259,2.15134240136054
+"Common genotypes, equal weights",45,7,7,15,15,2.51617573696147,2.97515306122449
