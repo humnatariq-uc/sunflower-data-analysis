@@ -9,6 +9,13 @@ bibliography: references.bib
 format:
   html:
     theme: cosmo
+    css: report.css
+    mainfont: 'Georgia, Times New Roman, serif'
+    fontsize: 17px
+    linestretch: 1.6
+    grid:
+      body-width: 950px
+      margin-width: 235px
     toc: true
     toc-depth: 2
     number-sections: true
@@ -24,6 +31,8 @@ format:
     toc-depth: 2
     number-sections: true
     colorlinks: true
+    linestretch: 1.15
+    include-in-header: report-header.tex
 execute:
   echo: false
   warning: true
@@ -57,9 +66,60 @@ knitr::opts_chunk$set(out.width = "95%", fig.align = "center")
 options(knitr.kable.NA = "—")
 ```
 
+```{r}
+#| label: fig-study-design
+#| fig-cap: "Study design and reproducible analytical workflow. The diagram summarizes the recorded dataset, not a controlled growth-chamber experiment."
+#| fig-alt: "Three connected sections show 14 genotypes by three recorded temperatures by four replication identifiers, recorded growth and stress traits, and the R data validation, analysis and visualization workflow."
+#| fig-width: 12
+#| fig-height: 4.6
+#| out-width: "100%"
+grid::grid.newpage()
+# Schematic based on the documented data structure; no simulated results.
+panel <- function(x, heading, lines, fill) {
+  grid::grid.rect(x = x, y = 0.52, width = 0.29, height = 0.83,
+                  gp = grid::gpar(fill = fill, col = "#6F8069", lwd = 1.3))
+  grid::grid.text(heading, x = x, y = 0.85,
+                  gp = grid::gpar(fontfamily = "serif", fontface = "bold",
+                                  fontsize = 19, col = "#263D2C"))
+  grid::grid.lines(x = c(x - 0.125, x + 0.125), y = c(0.78, 0.78),
+                   gp = grid::gpar(col = "#6F8069", lwd = 1))
+  for (i in seq_along(lines)) {
+    grid::grid.text(lines[i], x = x, y = 0.69 - (i - 1) * 0.117,
+                    gp = grid::gpar(fontfamily = "serif", fontsize = 17,
+                                    col = "#202720"))
+  }
+}
+panel(0.16, "Study records",
+      c("14 sunflower genotypes", "25, 40 and 45°C",
+        "4 replication IDs per group", "168 records", "Natural field conditions*"),
+      "#F5F6F0")
+panel(0.50, "Recorded traits",
+      c("Shoot and root lengths (cm)", "Germination 1 and 2 (counts)",
+        "Leaf temperature (°C)", "Recorded mortality count",
+        "Missing measurements retained"),
+      "#FFFFFF")
+panel(0.84, "Analysis in R",
+      c("Data preparation and validation", "Exploratory summaries",
+        "Genotype response profiles", "Sensitivity and correlations",
+        "Reproducible figures and tables"),
+      "#F5F6F0")
+for (x in c(0.33, 0.67)) {
+  grid::grid.lines(x = c(x - 0.021, x + 0.021), y = c(0.52, 0.52),
+    arrow = grid::arrow(length = grid::unit(0.13, "inches"), type = "closed"),
+    gp = grid::gpar(col = "#263D2C", fill = "#263D2C", lwd = 2))
+}
+grid::grid.text("*Field conditions reported by the project author; original protocol unavailable.",
+                x = 0.5, y = 0.035,
+                gp = grid::gpar(fontfamily = "serif", fontsize = 12, col = "#454545"))
+```
+
 ## Abstract {.unnumbered}
 
-Temperature stress can constrain sunflower (*Helianthus annuus* L.) establishment, but incomplete trait measurements complicate comparisons among genotypes. This study used a documented R workflow to explore 168 records representing 14 sunflower genotypes, three recorded temperature conditions (25, 40 and 45°C), and four replication identifiers per genotype–temperature combination. Data validation, descriptive statistics, genotype profiles, sensitivity analyses and eight scientific visualizations were integrated. Mean recorded mortality counts increased from 3.02 at 40°C to 7.89 at 45°C. Growth measurements were available for all 56 records at 25°C but only 15 at 45°C. All 41 records lacking growth measurements at 45°C had mortality counts of 9 or 10. Consequently, higher observed shoot lengths at 45°C cannot be interpreted as evidence of enhanced growth. Genotypes exhibited contrasting profiles, with lower recorded mortality not necessarily corresponding to greater observed seedling length. The complete analysis was reproduced in a version-locked R environment and independently executed through GitHub Actions. The findings emphasize the importance of measurement availability and transparent exploratory analysis when evaluating temperature-associated responses.
+Temperature stress can constrain sunflower (*Helianthus annuus* L.) establishment, but incomplete trait measurements complicate comparisons among genotypes. This study used a documented R workflow to explore 168 records representing 14 sunflower genotypes, three recorded temperature conditions (25, 40 and 45°C), and four replication identifiers per genotype–temperature combination. Data validation, descriptive statistics, genotype profiles, sensitivity analyses and eight scientific visualizations were integrated.
+
+Mean recorded mortality counts increased from 3.02 at 40°C to 7.89 at 45°C. Growth measurements were available for all 56 records at 25°C but only 15 at 45°C. All 41 records lacking growth measurements at 45°C had mortality counts of 9 or 10. Consequently, higher observed shoot lengths at 45°C cannot be interpreted as evidence of enhanced growth. Genotypes exhibited contrasting profiles, with lower recorded mortality not necessarily corresponding to greater observed seedling length.
+
+The complete analysis was reproduced in a version-locked R environment and independently executed through GitHub Actions. The findings emphasize the importance of measurement availability and transparent exploratory analysis when evaluating temperature-associated responses.
 
 **Keywords:** sunflower; heat stress; genotype variation; missing measurements; exploratory data analysis; reproducibility.
 
@@ -89,7 +149,7 @@ The general objective is to characterize sunflower genotypic responses to temper
 
 The original Excel workbook was provided by Rizwana Qamar, Scientific Officer at the Oilseeds Research Institute, Ayub Agricultural Research Institute (AARI), Faisalabad, Pakistan, with permission to use and publicly share it for this course project. The project author reports that observations were collected under natural field conditions and that temperatures were recorded rather than experimentally imposed. The physical experimental unit, dates, exact field locations, exposure durations and measurement protocol are not documented.
 
-The workbook contains a complete grid of 14 genotypes (anonymized as G01–G14), three temperature conditions and four replication identifiers, yielding 168 records. The six recorded traits are shoot length, root length, two germination variables, leaf temperature and mortality count. The two germination variables are retained as recorded; their timing and biological definitions are not confirmed. Mortality counts range from 0 to 10, but the initial number of seeds or plants has not been verified. Counts are therefore not converted into mortality percentages.
+As summarized in @fig-study-design, the workbook contains a complete grid of 14 genotypes (anonymized as G01–G14), three temperature conditions and four replication identifiers, yielding 168 records. The six recorded traits are shoot length, root length, two germination variables, leaf temperature and mortality count. The two germination variables are retained as recorded; their timing and biological definitions are not confirmed. Mortality counts range from 0 to 10, but the initial number of seeds or plants has not been verified. Counts are therefore not converted into mortality percentages.
 
 A related publication by the data provider reports a separate sunflower yield trial across Punjab [@qamar2023]. Its hybrid identities, locations and experimental design are not assigned to the present workbook.
 
@@ -105,8 +165,12 @@ checks |>
   mutate(Status = recode(status, PASS = "Passed", REVIEW = "Requires review",
                          FAIL = "Failed")) |>
   select(Status, Checks) |>
-  kable(align = c("l", "r"))
+  kable(align = c("l", "r"), booktabs = TRUE)
 ```
+
+::: {.table-note}
+*Note:* No failed checks; three review findings were retained for transparency.
+:::
 
 Three findings require review: two records contain ambiguous mortality wording referring to non-germination; three records have growth measurements despite a mortality count of 10; and two replication identifiers at 45°C have identical mortality profiles across all genotypes. These records were retained and documented rather than treated as confirmed errors or duplicates.
 
@@ -147,8 +211,13 @@ summary_data |>
   select(temperature_c, n_available_Shoot, value_Shoot,
          n_available_Root, value_Root) |>
   kable(col.names = c("Temperature (°C)", "Shoot n", "Shoot mean ± SD (cm)",
-                     "Root n", "Root mean ± SD (cm)"))
+                     "Root n", "Root mean ± SD (cm)"),
+        align = c("r", "r", "r", "r", "r"), booktabs = TRUE)
 ```
+
+::: {.table-note}
+*Note:* n = number of available records; SD = standard deviation. Each temperature contains 56 records in total.
+:::
 
 ```{r}
 #| label: fig-growth
@@ -204,8 +273,13 @@ profiles |>
   select(genotype_id, n_paired_growth, mean_shoot_cm, mean_root_cm,
          mean_mortality_count) |>
   kable(digits = 2, col.names = c("Genotype", "Growth n", "Shoot (cm)",
-                                 "Root (cm)", "Mortality count"))
+                                 "Root (cm)", "Mortality count"),
+        align = c("l", "r", "r", "r", "r"), booktabs = TRUE)
 ```
+
+::: {.table-note}
+*Note:* Growth n = number of paired shoot and root observations; each genotype has four mortality records. A dash denotes unavailable measurements, not zero.
+:::
 
 Restricting the analysis to the seven genotypes represented at every temperature did not remove the increase in observed mean shoot length (@tbl-sensitivity). However, those genotypes still contributed only 15 growth records at 45°C rather than 28. The sensitivity analysis therefore addresses differences in genotype composition but cannot remove selection among records within genotypes.
 
@@ -219,8 +293,13 @@ sensitivity |>
     "Common genotypes, equal weights" = "Common genotypes")) |>
   select(method, temperature_c, n_shoot, n_root, mean_shoot_cm, mean_root_cm) |>
   kable(digits = 2, col.names = c("Method", "°C", "Shoot n", "Root n",
-                                 "Shoot (cm)", "Root (cm)"))
+                                 "Shoot (cm)", "Root (cm)"),
+        align = c("l", "r", "r", "r", "r", "r"), booktabs = TRUE)
 ```
+
+::: {.table-note}
+*Note:* The available-genotype and common-genotype methods assign equal weight to genotype means; the available-records method assigns equal weight to records. Common genotypes are represented at all three temperatures.
+:::
 
 ## Germination, leaf temperature and trait associations
 
@@ -277,7 +356,7 @@ The master script runs eleven analytical scripts, checks 36 expected outputs and
 
 The author thanks Rizwana Qamar, Scientific Officer at the Oilseeds Research Institute, AARI, Faisalabad, Pakistan, for providing the original dataset and permission to use it. The author also acknowledges the guidance received during Environmental Data Visualization (AGP3141) at Pontificia Universidad Católica de Chile and the developers of the open-source R and Quarto tools.
 
-*AI tools were used to support understanding and improve code and visualizations.* AI assistance also supported the drafting and organization of this report; the author should review the interpretations, code and citations before submission and document AI use as required by the course.
+*AI tools were used to support understanding and improve code and visualizations.* AI assistance also supported the drafting and organization of this report; The author is responsible for reviewing the interpretations, code and citations.
 
 # References {.unnumbered}
 
