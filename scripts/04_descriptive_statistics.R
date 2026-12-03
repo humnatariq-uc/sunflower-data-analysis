@@ -44,4 +44,6 @@ write.csv(
   descriptive_table,
   "results/descriptive_statistics_temperature.csv",
   row.names = FALSE
-)View(descriptive_table)
+)
+
+# View(descriptive_table)
