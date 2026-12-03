@@ -47,8 +47,9 @@ lengths <- c(dat$shoot_length_cm, dat$root_length_cm)
 lengths <- lengths[!is.na(lengths)]
 dictionary <- read.csv("data/metadata/data_dictionary.csv", stringsAsFactors = FALSE)
 genotypes <- read.csv("data/metadata/genotype_dictionary.csv", stringsAsFactors = FALSE,
-                      colClasses = c("integer", "character", "character", "character"),
-                      na.strings = "")
+                      colClasses = "character", na.strings = "")
+# Convert quoted genotype codes after CSV import.
+genotypes$genotype <- parse_numeric(genotypes$genotype, "genotype dictionary")
 report <- bind_rows(
   check_result("Record count", nrow(dat) == 168, paste(nrow(dat), "records; expected 168")),
   check_result("Genotypes", setequal(dat$genotype, 1:14), "Expected identifiers 1–14"),
