@@ -1,7 +1,22 @@
 \usepackage{booktabs}
 \usepackage{caption}
+\usepackage{placeins}
+\usepackage{float}
+\usepackage{needspace}
 \captionsetup[table]{position=top,labelfont=bf,justification=raggedright,singlelinecheck=false,skip=6pt}
 \captionsetup[figure]{labelfont=bf,justification=raggedright,singlelinecheck=false,skip=6pt}
-\setlength{\parskip}{0.5em}
+\setlength{\parskip}{0.45em}
 \setlength{\parindent}{0pt}
 \emergencystretch=2em
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\setcounter{topnumber}{2}
+\setcounter{bottomnumber}{1}
+\setcounter{totalnumber}{3}
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.65}
+\renewcommand{\textfraction}{0.12}
+\renewcommand{\floatpagefraction}{0.65}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}

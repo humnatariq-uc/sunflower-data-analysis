@@ -25,7 +25,14 @@ format:
     documentclass: article
     pdf-engine: lualatex
     papersize: a4
-    geometry: margin=0.85in
+    geometry:
+      - top=24mm
+      - bottom=25mm
+      - left=22mm
+      - right=22mm
+      - footskip=12mm
+    fig-pos: 'htbp'
+    keep-tex: true
     fontsize: 11pt
     toc: true
     toc-depth: 2
@@ -66,13 +73,22 @@ knitr::opts_chunk$set(out.width = "95%", fig.align = "center")
 options(knitr.kable.NA = "—")
 ```
 
+```{=latex}
+\clearpage
+```
+
+## Abstract {.unnumbered}
+
+Temperature stress can constrain sunflower (*Helianthus annuus* L.) establishment, but incomplete trait measurements complicate comparisons among genotypes. This study used a documented R workflow to explore 168 records representing 14 sunflower genotypes, three recorded temperature conditions (25, 40 and 45°C), and four replication identifiers per genotype–temperature combination. Data validation, descriptive statistics, genotype profiles, sensitivity analyses and eight scientific visualizations were integrated. Mean recorded mortality counts increased from 3.02 at 40°C to 7.89 at 45°C. Growth measurements were available for all 56 records at 25°C but only 15 at 45°C. All 41 records lacking growth measurements at 45°C had mortality counts of 9 or 10. Consequently, higher observed shoot lengths at 45°C cannot be interpreted as evidence of enhanced growth. Genotypes exhibited contrasting profiles, with lower recorded mortality not necessarily corresponding to greater observed seedling length. The complete analysis was reproduced in a version-locked R environment and independently executed through GitHub Actions. The findings emphasize the importance of measurement availability and transparent exploratory analysis when evaluating temperature-associated responses.
+
 ```{r}
 #| label: fig-study-design
 #| fig-cap: "Graphical overview of the recorded dataset, analytical workflow and principal findings. Illustrations are schematic; field conditions were reported by the project author, and the original measurement protocol is unavailable."
 #| fig-alt: "Sunflower study structure, recorded traits, R analysis and findings on mortality, growth availability and genotype coverage."
 #| fig-width: 12
 #| fig-height: 4.6
-#| out-width: "100%"
+#| out-width: "96%"
+#| fig-pos: H
 graphic <- file.path(root, "figures", "graphical_abstract.png")
 if (file.exists(graphic)) {
   knitr::include_graphics(graphic)
@@ -119,21 +135,27 @@ if (file.exists(graphic)) {
 }
 ```
 
-## Abstract {.unnumbered}
-
-Temperature stress can constrain sunflower (*Helianthus annuus* L.) establishment, but incomplete trait measurements complicate comparisons among genotypes. This study used a documented R workflow to explore 168 records representing 14 sunflower genotypes, three recorded temperature conditions (25, 40 and 45°C), and four replication identifiers per genotype–temperature combination. Data validation, descriptive statistics, genotype profiles, sensitivity analyses and eight scientific visualizations were integrated.
-
-Mean recorded mortality counts increased from 3.02 at 40°C to 7.89 at 45°C. Growth measurements were available for all 56 records at 25°C but only 15 at 45°C. All 41 records lacking growth measurements at 45°C had mortality counts of 9 or 10. Consequently, higher observed shoot lengths at 45°C cannot be interpreted as evidence of enhanced growth. Genotypes exhibited contrasting profiles, with lower recorded mortality not necessarily corresponding to greater observed seedling length.
-
-The complete analysis was reproduced in a version-locked R environment and independently executed through GitHub Actions. The findings emphasize the importance of measurement availability and transparent exploratory analysis when evaluating temperature-associated responses.
-
 **Keywords:** sunflower; heat stress; genotype variation; missing measurements; exploratory data analysis; reproducibility.
+
+```{=latex}
+\clearpage
+```
 
 # Introduction
 
-Sunflower is an important oilseed crop, and successful establishment depends partly on the environmental conditions experienced during germination and early growth. Studies of sunflower have examined the sensitivity of germination and seedling development to temperature, oxygen and water availability [@gay1991; @hajsghaier2023]. Seed management can also influence establishment under elevated temperatures: hydropriming has been associated with improved germination and seedling growth relative to unprimed seeds under hot conditions [@catiempo2021]. These studies motivate an evaluation of observed sunflower responses without assuming that temperature alone explains the differences in the present field dataset.
+Sunflower (*Helianthus annuus* L.) is a major oilseed crop with agricultural importance in regions where elevated temperatures can coincide with water limitation. Its contribution to edible oil production depends on successful crop establishment, subsequent vegetative growth and reproductive performance. In Pakistan, the selection of genotypes that maintain agronomic performance under variable environmental conditions is particularly relevant to domestic oilseed production. Multi-environment evaluations of sunflower hybrids in Punjab have documented variation in yield performance across locations, underscoring the importance of considering genotype and environment jointly [@qamar2023]. However, yield responses at maturity cannot directly reveal how early developmental processes respond to high temperatures. Characterizing seedling-stage traits is therefore useful for identifying patterns that warrant further physiological evaluation and controlled validation.
 
-A challenge arises when traits are not recorded equally across temperature conditions. Comparing means from available observations alone can obscure the consequences of selective measurement availability. Integrating the growth records with recorded mortality and genotype-specific information can provide a more informative description of the dataset.
+High temperature affects plant development through interacting physiological, biochemical and molecular processes. Moderate warming may accelerate certain developmental processes, whereas temperatures exceeding the capacity for acclimation can disrupt cellular function, alter metabolism and restrict growth. Heat responses involve changes in membrane stability, oxidative metabolism, protein protection and regulatory networks, and the severity of injury varies among genotypes and developmental stages [@wang2024]. Consequently, a single temperature value is insufficient to characterize the biological intensity of thermal stress. The duration and timing of exposure, prior acclimation and accompanying environmental conditions can all influence the resulting phenotype. These considerations are particularly important when interpreting field observations, because recorded temperature conditions do not necessarily represent equivalent or independently imposed exposures.
+
+Germination and seedling establishment are sensitive developmental stages at which temperature interacts with seed properties and the immediate environment. Earlier sunflower research examined temperature and oxygen availability together in relation to germination and seedling growth [@gay1991]. More recently, @hajsghaier2023 evaluated sunflower seed development under different temperature and water availability conditions, illustrating the importance of considering both factors. Seed preparation can also modify responses: @catiempo2021 investigated hydropriming as a means of improving germination and establishment at elevated temperatures. Collectively, these studies establish a biological basis for evaluating seedling traits across temperature conditions, while highlighting that differences in seed hydration, germination timing and management can complicate comparisons when such information is unavailable.
+
+Shoot and root lengths provide complementary descriptions of early plant development. Shoot elongation reflects one dimension of aboveground establishment, whereas root growth contributes to the capacity to explore soil resources. Neither measurement alone adequately represents whole-plant performance under stress. In controlled sunflower screening at 25 and 45°C, @mobeen2023 reported reductions in growth and photosynthetic pigment traits together with changes in oxidative stress indicators, with differences among cultivars. Such findings support the use of several response variables when exploring genotypic variation. Nevertheless, results obtained from controlled exposure experiments should not be directly extrapolated to field records without information on developmental stage, the measurement protocol and environmental comparability.
+
+The interpretation of leaf temperature and mortality also requires care. Leaf temperature reflects the balance between environmental energy inputs and heat dissipation, including evaporative cooling; it is not determined solely by ambient temperature. Plant thermal measurements can inform physiological assessment when interpreted alongside the relevant environmental context [@jones2004]. Recorded mortality provides a complementary indication of adverse outcomes, but its biological interpretation depends on whether the count refers to dead seedlings, failed germination or another recorded endpoint. Meaningful mortality proportions additionally require the initial population at risk. In a dataset lacking these details, retaining the original counts and clearly identifying measurement availability is preferable to constructing unsupported physiological or survival indicators.
+
+An important methodological challenge arises when stress-related traits are available for different subsets of records. If growth measurements are disproportionately missing among records with high mortality, the mean length of measured seedlings may describe a selected subset rather than the original genotype–temperature group. General missing-data methodology emphasizes identifying the target quantity, examining patterns of missingness and assessing the sensitivity of conclusions to analytical assumptions [@carpenter2021]. In the present context, a missing measurement cannot automatically be interpreted as zero growth, nor can its absence prove seedling death. Examining measurement completeness alongside observed trait distributions and mortality is therefore necessary before interpreting genotype differences or claiming improved performance under elevated temperature.
+
+Reproducible exploratory data analysis offers a practical framework for addressing these challenges without imposing unsupported experimental assumptions. Descriptive summaries, distribution plots, genotype-level heatmaps and paired associations can reveal complementary patterns, while sensitivity analyses can show whether conclusions change when genotype composition or weighting is altered. Recording data transformations, software versions and analytical scripts supports transparent verification of computational results [@sandve2013]. Accordingly, this study integrates six recorded traits across 14 sunflower genotypes and three temperature conditions using a reproducible R workflow. Its central purpose is to characterize observed genotypic responses while explicitly evaluating how incomplete measurements constrain biological interpretation, rather than to establish a definitive ranking of heat tolerance.
 
 ## Research question and exploratory hypothesis
 
@@ -148,6 +170,11 @@ The general objective is to characterize sunflower genotypic responses to temper
 1. Characterize variation in seedling growth, germination, leaf temperature and recorded mortality across available temperature conditions.
 2. Assess measurement availability and its implications for interpreting responses to elevated temperatures.
 3. Identify contrasting genotypic response profiles by integrating growth and recorded mortality measurements.
+
+
+```{=latex}
+\clearpage
+```
 
 # Materials and methods
 
@@ -188,6 +215,11 @@ Sensitivity analyses compared record-weighted means, equally weighted means amon
 
 The analysis used R, with data manipulation and visualization implemented using readxl, dplyr, tidyr, ggplot2, patchwork, ggrepel and scales. Figures were saved as 600 DPI PNG and vector PDF files. The package environment was recorded with renv.
 
+
+```{=latex}
+\clearpage
+```
+
 # Results
 
 ## Measurement availability
@@ -196,9 +228,16 @@ Measurement availability differed markedly among temperatures and traits (@fig-a
 
 ```{r}
 #| label: fig-availability
+#| fig-pos: 'htbp'
+#| out-width: '90%'
 #| fig-cap: "Availability of measurements by recorded temperature and trait. Values represent the percentage and number of available records out of 56 per temperature."
 #| fig-alt: "Heatmap showing declining availability of shoot and root lengths at high temperature, and traits recorded only at specific temperatures."
 knitr::include_graphics(figure_path("01_measurement_availability"), auto_pdf = TRUE)
+```
+
+
+```{=latex}
+\FloatBarrier
 ```
 
 ## Observed growth and recorded mortality
@@ -216,17 +255,24 @@ summary_data |>
   pivot_wider(names_from = trait, values_from = c(n_available, value)) |>
   select(temperature_c, n_available_Shoot, value_Shoot,
          n_available_Root, value_Root) |>
-  kable(col.names = c("Temperature (°C)", "Shoot n", "Shoot mean ± SD (cm)",
-                     "Root n", "Root mean ± SD (cm)"),
+  kable(col.names = c("Temp. (°C)", "Shoot n", "Shoot (cm)",
+                     "Root n", "Root (cm)"),
         align = c("r", "r", "r", "r", "r"), booktabs = TRUE)
 ```
 
 ::: {.table-note}
-*Note:* n = number of available records; SD = standard deviation. Each temperature contains 56 records in total.
+*Note:* Values are mean ± standard deviation (SD); n = number of available records. Each temperature contains 56 records in total.
 :::
+
+
+```{=latex}
+\clearpage
+```
 
 ```{r}
 #| label: fig-growth
+#| fig-pos: 'htbp'
+#| out-width: '90%'
 #| fig-cap: "Distributions of observed shoot and root lengths across recorded temperature conditions. Points represent available records; sample sizes differ among temperatures."
 #| fig-alt: "Boxplots and points for shoot and root length, with far fewer observations at 45 degrees Celsius."
 knitr::include_graphics(figure_path("02_growth_distributions"), auto_pdf = TRUE)
@@ -236,9 +282,16 @@ Mean recorded mortality count increased from 3.02 at 40°C to 7.89 at 45°C, wit
 
 ```{r}
 #| label: fig-mortality
+#| fig-pos: 'htbp'
+#| out-width: '90%'
 #| fig-cap: "Recorded mortality count distributions and replication-level summaries at 40 and 45°C. Counts are not percentages because the mortality denominator is unverified."
 #| fig-alt: "Mortality distribution and replication summaries showing higher recorded counts at 45 degrees Celsius."
 knitr::include_graphics(figure_path("03_mortality_replication"), auto_pdf = TRUE)
+```
+
+
+```{=latex}
+\FloatBarrier
 ```
 
 ## Genotype-specific growth patterns
@@ -247,6 +300,8 @@ Genotype-level mean growth measurements varied across temperatures (@fig-genotyp
 
 ```{r}
 #| label: fig-genotype
+#| fig-pos: 'htbp'
+#| out-width: '95%'
 #| fig-cap: "Mean observed shoot and root length by genotype and recorded temperature. Grey cells indicate unavailable measurements."
 #| fig-alt: "Two heatmaps of mean genotype-level shoot and root lengths, with missing cells at 45 degrees Celsius."
 knitr::include_graphics(figure_path("04_genotype_growth"), auto_pdf = TRUE)
@@ -254,22 +309,36 @@ knitr::include_graphics(figure_path("04_genotype_growth"), auto_pdf = TRUE)
 
 ```{r}
 #| label: fig-relative
+#| fig-pos: 'htbp'
+#| out-width: '90%'
 #| fig-cap: "Relative differences in genotype-specific mean shoot and root lengths compared with the observed 25°C reference. Missing comparisons are not estimated."
 #| fig-alt: "Lollipop plots showing contrasting relative growth differences and missing high-temperature comparisons among genotypes."
 knitr::include_graphics(figure_path("05_relative_growth"), auto_pdf = TRUE)
+```
+
+
+```{=latex}
+\FloatBarrier
 ```
 
 ## Integrating growth, mortality and measurement availability
 
 At 45°C, all 41 records with missing shoot and root measurements had recorded mortality counts of 9 or 10; all 15 records with growth measurements had counts between 0 and 4. This complete separation demonstrates a strong association between recorded mortality and growth availability in this dataset. It does not establish why the growth measurements are missing.
 
-The integrated profiles reveal different combinations of recorded mortality and observed growth (@fig-integrated; @tbl-profiles). G13 had the lowest mean recorded mortality count (4.00) and three available paired growth records. G03 had the largest observed mean shoot length (5.90 cm), and G02 had the largest observed mean root length (6.19 cm), each based on two paired records. These are contrasting response profiles rather than a definitive ranking of heat tolerance.
+The integrated profiles reveal different combinations of recorded mortality and observed growth (@fig-integrated; @tbl-profiles). G13 had the lowest mean recorded mortality count (4.00) and three available paired growth records. G03 had the largest observed mean shoot length (5.90 cm), and G02 had the largest observed mean root length (6.18 cm), each based on two paired records. These are contrasting response profiles rather than a definitive ranking of heat tolerance.
 
 ```{r}
 #| label: fig-integrated
+#| fig-pos: 'htbp'
+#| out-width: '95%'
 #| fig-cap: "Integrated genotype profiles at 45°C: mean observed shoot length and root length in relation to mean recorded mortality, with the number of available growth records for all genotypes."
 #| fig-alt: "Scatterplots and a bar chart showing different growth and mortality profiles and seven genotypes without paired growth observations."
 knitr::include_graphics(figure_path("06_growth_mortality_relationships"), auto_pdf = TRUE)
+```
+
+
+```{=latex}
+\clearpage
 ```
 
 ```{r}
@@ -307,12 +376,19 @@ sensitivity |>
 *Note:* The available-genotype and common-genotype methods assign equal weight to genotype means; the available-records method assigns equal weight to records. Common genotypes are represented at all three temperatures.
 :::
 
+
+```{=latex}
+\FloatBarrier
+```
+
 ## Germination, leaf temperature and trait associations
 
 The two paired germination measurements were positively associated at 25°C. The mean of Germination 2 (8.59) exceeded that of Germination 1 (5.05), but the timing of these measurements is unknown. Mean recorded leaf temperature was 34.54°C at 40°C and 32.16°C at 45°C, based on 37 and 13 observations, respectively (@fig-germination-leaf). This does not demonstrate improved cooling under hotter conditions.
 
 ```{r}
 #| label: fig-germination-leaf
+#| fig-pos: 'htbp'
+#| out-width: '90%'
 #| fig-cap: "Paired germination counts at 25°C and distributions of recorded leaf temperature at 40 and 45°C. Bubble area represents the frequency of identical germination pairs."
 #| fig-alt: "Bubble plot of paired germination counts and boxplots of recorded leaf temperatures with individual points."
 knitr::include_graphics(figure_path("07_germination_leaf_temperature"), auto_pdf = TRUE)
@@ -322,9 +398,16 @@ The within-temperature Spearman correlation between shoot and root lengths incre
 
 ```{r}
 #| label: fig-correlations
+#| fig-pos: 'htbp'
+#| out-width: '95%'
 #| fig-cap: "Pairwise Spearman rank correlations by recorded temperature, with paired sample sizes. Grey cells denote unavailable correlations; trait pairs never jointly observed are omitted."
 #| fig-alt: "Red-blue correlation heatmap showing positive shoot-root correlations and grey cells for unavailable comparisons."
 knitr::include_graphics(figure_path("08_trait_correlations"), auto_pdf = TRUE)
+```
+
+
+```{=latex}
+\FloatBarrier
 ```
 
 # Discussion
@@ -337,6 +420,11 @@ The genotype profiles suggest candidates for further investigation: G13 had rela
 
 The study is limited by incomplete protocol information, possible dependence among replication identifiers, ambiguous mortality coding and uneven observation availability. Germination cannot be compared across temperatures, and leaf temperature cannot be interpreted as a measure of cooling capacity without additional environmental and physiological measurements. The correlation analysis also describes only jointly observed records. These limitations constrain biological inference despite the successful computational workflow.
 
+
+```{=latex}
+\FloatBarrier
+```
+
 # Conclusions
 
 Three main findings emerge from the exploratory analysis:
@@ -346,6 +434,11 @@ Three main findings emerge from the exploratory analysis:
 3. Genotypes exhibited contrasting growth and mortality profiles, but the available measurements do not support a definitive heat-tolerance ranking.
 
 Integrating mortality, growth and measurement availability provides a more transparent interpretation of sunflower responses than comparing observed mean lengths alone.
+
+
+```{=latex}
+\FloatBarrier
+```
 
 # Reproducibility and data availability
 
@@ -358,11 +451,21 @@ source("run_analysis.R")
 
 The master script runs eleven analytical scripts, checks 36 expected outputs and confirms that the raw workbook is unchanged. Local execution succeeded before and after package version locking. An [independent GitHub Actions run](https://github.com/humnatariq-uc/sunflower-data-analysis/actions/runs/47051595195) also completed successfully, regenerating results from the original workbook in a temporary computing environment. The report reads the generated summaries and includes the publication figures; the master script performs their underlying computations. Rendering differences across systems remain possible.
 
+
+```{=latex}
+\FloatBarrier
+```
+
 # Acknowledgments {.unnumbered}
 
 The author thanks Rizwana Qamar, Scientific Officer at the Oilseeds Research Institute, AARI, Faisalabad, Pakistan, for providing the original dataset and permission to use it. The author also acknowledges the guidance received during Environmental Data Visualization (AGP3141) at Pontificia Universidad Católica de Chile and the developers of the open-source R and Quarto tools.
 
-*AI tools were used to support understanding and improve code and visualizations.* AI assistance also supported the drafting and organization of this report; The author is responsible for reviewing the interpretations, code and citations.
+*AI tools were used to support understanding and improve code and visualizations.* AI assistance also supported the drafting and organization of this report. The author is responsible for reviewing the interpretations, code and citations.
+
+
+```{=latex}
+\FloatBarrier
+```
 
 # References {.unnumbered}
 
