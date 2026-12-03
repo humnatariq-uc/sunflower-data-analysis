@@ -1,0 +1,7 @@
+readxl
+dplyr
+tidyr
+ggplot2
+patchwork
+ggrepel
+scales
